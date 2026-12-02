@@ -33,9 +33,9 @@ Descreva brevemente a finalidade deste Pull Request no **GeoEstabil** e qual aju
 - [ ] Suíte de testes automatizados 100% aprovada (`cargo test`)
 - [ ] Binários compilados (`cargo build --release --bin geoestabil --bin geoestabil-cli`)
 
-## Licenciamento, Privacidade e Referências
-- [ ] As alterações são autorais ou livres e seguem a licença **GNU AGPLv3** ([`LICENSE`](../LICENSE)).
-- [ ] Os módulos de núcleo (`src/core/`, `src/engine/`, `src/data/`, `src/reports/`) permanecem desacoplados da GUI para suportar `geoestabil.exe` e `geoestabil-cli.exe`.
+## Licenciamento, CLA/DCO, Privacidade e Referências
+- [ ] As alterações são autorais ou livres, seguem a **GNU AGPLv3** ([`LICENSE`](../LICENSE)), incluem certificação **DCO (`Signed-off-by`)** e aceitam o [CLA (`docs/CLA.md`)](../docs/CLA.md).
+- [ ] Os módulos de núcleo (`src/core/`, `src/engine/`, `src/data/`, `src/reports/`) permanecem desacoplados da GUI para suportar `geoestabil.exe` e `geoestabil-cli.exe` (sem depender de ativos reservados em `src/assets/`).
 - [ ] Nenhuma telemetria, conexão de rede externa ou API de IA/LLM em nuvem foi introduzida (100% Local-First / Offline).
 - [ ] Respeito integral aos direitos autorais da ABNT (nenhuma reprodução não autorizada de textos protegidos).
 - [ ] Novas strings de UI possuem tradução dinâmica PT-BR / EN-US (`src/locale/translations.rs`).
@@ -65,9 +65,9 @@ Briefly describe the purpose of this Pull Request in **GeoEstabil** and what bug
 - [ ] Automated test suite passed (`cargo test`)
 - [ ] Production binaries built (`cargo build --release --bin geoestabil --bin geoestabil-cli`)
 
-## Licensing, Privacy & References
-- [ ] Contributions are original or freely submittable and comply with **GNU AGPLv3** ([`LICENSE`](../LICENSE)).
-- [ ] Core modules (`src/core/`, `src/engine/`, `src/data/`, `src/reports/`) stay decoupled from GUI code so both `geoestabil.exe` and `geoestabil-cli.exe` build cleanly.
+## Licensing, CLA/DCO, Privacy & References
+- [ ] Contributions are original or freely submittable, comply with **GNU AGPLv3** ([`LICENSE`](../LICENSE)), include **DCO (`Signed-off-by`)**, and accept the [CLA (`docs/CLA.md`)](../docs/CLA.md#enus).
+- [ ] Core modules (`src/core/`, `src/engine/`, `src/data/`, `src/reports/`) stay decoupled from GUI code so both `geoestabil.exe` and `geoestabil-cli.exe` build cleanly (without depending on reserved `src/assets/`).
 - [ ] Zero network requests, telemetry, or external cloud AI/LLM dependencies introduced (100% Local-First / Offline).
 - [ ] Full respect for ABNT copyright (zero unauthorized copying of protected ABNT standard texts).
 - [ ] Every new UI string supports dynamic PT-BR / EN-US localization (`src/locale/translations.rs`).

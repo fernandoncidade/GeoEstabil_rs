@@ -1,4 +1,4 @@
-# Arquitetura de Software / Software Architecture — GeoEstabil (`v2026.11.22.0`)
+# Arquitetura de Software / Software Architecture — GeoEstabil (`v2026.12.1.0`)
 
 <p align="center">
   <b>Selecione o idioma / Select language:</b><br>

@@ -14,10 +14,10 @@
 
 # GeoEstabil — Diretrizes para Contribuição e Comunidade
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor e Mantenedor:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
-**Licenciamento:** GNU AGPLv3 (Código Aberto) / Licença Comercial (Microsoft Store)  
+**Licenciamento:** GNU AGPLv3 (Código-Fonte) / Direitos Reservados (`docs/` & ativos) / EULA Oficial Gratuito (Microsoft Store)  
 
 ---
 
@@ -32,12 +32,12 @@
 
 ### 2. Licenciamento, Compartilhamento e Modificação
 
-O **GeoEstabil** segue um modelo simples de **Duplo Licenciamento**:
-1. O código-fonte público no GitHub é licenciado sob a **GNU Affero General Public License v3 (`AGPL-3.0-only`, [`LICENSE`](LICENSE))**, com preservação de créditos autorais e proteção nominal de nome e marca sob a Seção 7(e) (`"GeoEstabil"`);
-2. As compilações comerciais distribuídas na Microsoft Store são regidas pelo **EULA Comercial** (`src/assets/EULA/`) e pelas **Condições de Licença Comercial (CLC)** (`src/assets/CLC/`).
+O **GeoEstabil** segue uma **arquitetura híbrida de licenciamento**:
+1. O código-fonte público no GitHub é licenciado sob a **GNU Affero General Public License v3 (`AGPL-3.0-only`, [`LICENSE`](LICENSE))**, preservando autoria e restrições nominais sob as Seções 7(c) e 7(e) (`"GeoEstabil™"`); manuais e ativos originais em `src/assets/`/`docs/` permanecem reservados ao autor;
+2. O aplicativo gratuito distribuído na Microsoft Store é regido pelo **EULA Oficial** (`src/assets/EULA/`), pelas **Cláusulas de Limitação de Responsabilidade (CLC)** (`src/assets/CLC/`) e pelos Termos Padrão da loja (SALT).
 
 Ao submeter qualquer contribuição voluntária ao repositório público (Issue ou Pull Request):
-- Você declara que a contribuição é de sua autoria original (ou livre para submissão aberta), autoriza sua inclusão sob a licença **GNU AGPLv3** e concorda que ela também possa compor as distribuições oficiais do projeto;
+- Você certifica a autoria pelo **DCO (`Signed-off-by`)**, aceita o **[CLA (`docs/CLA.md`)](docs/CLA.md)** sob **GNU AGPLv3** e permite sua inclusão nas builds oficiais gratuitas do projeto;
 - Respeite integralmente os direitos autorais das normas ABNT: **não copie textos integrais, tabelas protegidas ou reproduções literais de normas técnicas**.
 
 ---
@@ -82,10 +82,10 @@ Para manter o projeto organizado e simples de compilar:
 
 # GeoEstabil — Contribution Guidelines & Community
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author & Maintainer:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
-**Licensing:** GNU AGPLv3 (Open Source) / Commercial License (Microsoft Store)  
+**Licensing:** GNU AGPLv3 (Source Code) / Reserved Original Docs & Assets / Free Official EULA (Microsoft Store)  
 
 ---
 
@@ -100,12 +100,12 @@ Para manter o projeto organizado e simples de compilar:
 
 ### 2. Licensing, Sharing & Modification
 
-**GeoEstabil** follows a simple **Dual-Licensing** framework:
-1. The public source code on GitHub is licensed under the **GNU Affero General Public License v3 (`AGPL-3.0-only`, [`LICENSE`](LICENSE))**, preserving authorship attribution and Section 7(e) brand and trademark protection (`"GeoEstabil"`);
-2. Official commercial binaries distributed via the Microsoft Store are governed by our **Commercial EULA** (`src/assets/EULA/`) and **Commercial License Conditions (CLC)** (`src/assets/CLC/`).
+**GeoEstabil** follows a **hybrid licensing architecture**:
+1. Public source code on GitHub is licensed under **GNU Affero General Public License v3 (`AGPL-3.0-only`, [`LICENSE`](LICENSE))**, preserving attribution and Section 7(c)/(e) name/branding protections (`"GeoEstabil™"`); original docs and `src/assets/` remain copyright-reserved;
+2. The free package distributed via the Microsoft Store is governed by our **Official EULA** (`src/assets/EULA/`), **Liability Limitation Clauses (CLC)** (`src/assets/CLC/`), and Microsoft Store SALT.
 
 By submitting a voluntary contribution to this public repository (Issue or Pull Request):
-- You affirm that your submission is your own original work (or freely submittable), license it under **GNU AGPLv3**, and allow its inclusion in official distributions of the project;
+- You certify authorship under **DCO (`Signed-off-by`)** and accept our **[CLA (`docs/CLA.md`)](docs/CLA.md#enus)** under **GNU AGPLv3**, permitting inclusion across official free project releases;
 - Strictly respect ABNT copyright rules: **do not paste verbatim standard texts, protected tables, or literal standard reproductions**.
 
 ---

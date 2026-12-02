@@ -1,64 +1,57 @@
 CONTRATO DE LICENÇA DE USUÁRIO FINAL (EULA) — GEOESTABIL
-Versão 2026.11.22.0, 22 de novembro de 2026
-Autor e Desenvolvedor: Fernando Nillsson Cidade (Pessoa Física)
+Versão 2026.12.1.0, 1 de dezembro de 2026
+Autor e Desenvolvedor: Fernando Nillsson Cidade (Pessoa Física Independente)
 Contato Oficial de Suporte (Exclusivo por E-mail): linceu_lighthouse@outlook.com
+Canal Oficial Gratuito: Microsoft Store (ID: 9P9BDZ9RHRC7)
 
 ================================================================================
-1. MODELO DE DUPLO LICENCIAMENTO (DUAL-LICENSING FRAMEWORK)
+1. ESCOPO GRATUITO, MICROSOFT STORE SALT E ARQUITETURA HÍBRIDA DE LICENCIAMENTO
 ================================================================================
 
-O projeto GEOESTABIL é distribuído sob um modelo transparente de Duplo Licenciamento:
+1.1. APLICATIVO 100% GRATUITO NA MICROSOFT STORE: Este Contrato de Licença de Usuário Final ("EULA") rege exclusivamente a utilização do aplicativo compilado GeoEstabil™ distribuído gratuitamente na Microsoft Store, sem cobrança ou exigência de pagamento. Aplica-se em conjunto com os Termos de Licença Padrão de Aplicativo da Microsoft Store (SALT); em caso de conflito quanto à distribuição na loja, prevalecem os SALT.
 
-A. EDIÇÃO DE CÓDIGO ABERTO (COMUNITÁRIA - GNU AGPLv3):
-O código-fonte completo deste software é publicado sob os termos da GNU Affero General Public License versão 3 (AGPLv3). Qualquer pessoa tem a liberdade de estudar, auditar, modificar, compilar e redistribuir o código-fonte, desde que mantenha a mesma licença AGPLv3, os devidos créditos de autoria original e respeite a proteção nominal da marca "GeoEstabil" prevista na Seção 7(e).
+1.2. LIBERDADES DO CÓDIGO-FONTE (GNU AGPLv3): O código-fonte público do GeoEstabil é licenciado sob a GNU Affero General Public License v3.0 (AGPLv3). Nada neste EULA restringe as liberdades concedidas pela AGPLv3 a quem optar por obter, auditar, modificar, compilar ou redistribuir (inclusive comercialmente) o código-fonte público sob os termos copyleft da AGPLv3 (Seção 7/13).
 
-B. EDIÇÃO COMERCIAL E BINÁRIOS OFICIAIS (MICROSOFT STORE & DISTRIBUIÇÃO DIRETA):
-O presente EULA aplica-se exclusivamente aos usuários finais que adquirem ou instalam as versões compiladas (binários) oficiais disponibilizadas comercialmente através da Microsoft Store ou por autorização comercial direta do autor.
+1.3. DIREITOS RESERVADOS SOBRE DOCUMENTAÇÃO E MARCAS: Manuais originais, textos institucionais (`src/assets/`), logotipo e a marca nominal não registrada "GeoEstabil™" pertencem exclusivamente ao autor; derivações de terceiros devem fornecer documentação e identidade visual próprias.
 
 ================================================================================
-2. CONCESSÃO DE LICENÇA COMERCIAL (MICROSOFT STORE)
+2. SUPORTE TÉCNICO EXCLUSIVO POR E-MAIL E AUSÊNCIA DE VÍNCULO COM A MICROSOFT
 ================================================================================
 
-2.1. Ao adquirir ou instalar a versão oficial compilada do GeoEstabil através da Microsoft Store, o Licenciador (Fernando Nillsson Cidade) concede a você (pessoa física ou jurídica) uma licença comercial de uso pessoal ou corporativo nos dispositivos Windows compatíveis vinculados à sua conta Microsoft, nos termos das políticas de distribuição da Microsoft Store.
+2.1. A Microsoft Corporation NÃO presta suporte técnico ao usuário final por este aplicativo e não responde pelo conteúdo deste EULA ou pela Política de Privacidade do autor.
 
-2.2. ISENÇÃO DE COPYLEFT PARA O BINÁRIO COMERCIAL: A utilização do executável binário oficial adquirido comercialmente na Microsoft Store isenta o usuário das obrigações de disponibilização de código-fonte previstas na Seção 13 da GNU AGPLv3 para suas operações e modificações locais de uso interno.
-
-2.3. PRESERVAÇÃO DOS DIREITOS OPEN SOURCE: Nada neste EULA restringe, anula ou revoga os direitos de terceiros de obterem, compilarem, modificarem e utilizarem o código-fonte disponível publicamente no repositório oficial sob os termos e condições da GNU AGPLv3.
+2.2. O suporte do desenvolvedor ocorre EXCLUSIVAMENTE via e-mail (`linceu_lighthouse@outlook.com`), de forma voluntária e em melhor esforço, CONFORME A SUA DISPONIBILIDADE e SEM OBRIGAÇÃO DE URGÊNCIA, prazo mínimo, SLA, acesso remoto ou consultoria de engenharia.
 
 ================================================================================
-3. SUPORTE TÉCNICO E ATUALIZAÇÕES
+3. PRIVACIDADE 100% LOCAL-FIRST E OFFLINE
 ================================================================================
 
-3.1. O suporte técnico é prestado pelo desenvolvedor (pessoa física independente) EXCLUSIVAMENTE por meio do endereço de e-mail oficial: linceu_lighthouse@outlook.com, estritamente no regime de melhor esforço (best-effort basis), CONFORME A SUA DISPONIBILIDADE e SEM OBRIGAÇÃO DE URGÊNCIA, prazo mínimo ou SLA fixo.
-
-3.2. Não estão contemplados serviços de suporte telefônico, consultoria de engenharia personalizada presencial ou remota, revisão de projetos ou ART, SLA corporativo em tempo integral nem acesso remoto a dispositivos do usuário.
-
-3.3. Atualizações e melhorias de versão podem ser disponibilizadas periodicamente através da plataforma Microsoft Store ou do repositório oficial, a exclusivo critério do autor.
+3.1. Todo processamento numérico, catálogo SQLite (`geoestabil.db`) e geração de memoriais ocorrem localmente no dispositivo do usuário, sem coleta de telemetria pelo autor. Operações da conta Microsoft e diagnósticos da plataforma obedecem de modo independente à Declaração de Privacidade da Microsoft: https://www.microsoft.com/pt-br/privacy/privacystatement
 
 ================================================================================
-4. PRIVACIDADE E SOBERANIA DOS DADOS (LOCAL-FIRST)
+4. AVISOS OBRIGATÓRIOS DE ENGENHARIA E USO EXCLUSIVAMENTE AUXILIAR
 ================================================================================
 
-4.1. O GeoEstabil opera sob o princípio estrito de Privacidade Local (Local-First): todo o processamento numérico, catálogo de solos (`geoestabil.db`) e geração de arquivos ocorre 100% offline no dispositivo do usuário. Nenhuma informação pessoal ou de projeto é enviada a servidores remotos pelo autor. Faturamento na loja, compras na plataforma e diagnósticos do Windows são regidos de forma independente pela Declaração de Privacidade da Microsoft: https://www.microsoft.com/pt-br/privacy/privacystatement
+O USUÁRIO DECLARA ESTAR CIENTE E CONCORDAR EXPRESSAMENTE QUE ESTE APLICATIVO GRATUITO:
+
+4.1. NÃO SUBSTITUI PROFISSIONAIS HABILITADOS: Não substitui a atuação de Engenheiros Civis, Engenheiros Geotécnicos ou demais especialistas legalmente habilitados perante o CREA/CAU com emissão de ART/RRT (Leis Federais nº 5.194/1966, nº 6.496/1977 e nº 12.378/2010).
+
+4.2. AUSÊNCIA DE VALIDAÇÃO DEFINITIVA: Não deve ser considerado ferramenta profissional plenamente validada, certificada, infalível ou adequada, por si só, para fundamentar decisões técnicas de engenharia ou segurança de obras.
+
+4.3. USO PRIORITÁRIO PARA ESTUDO E TESTES PRELIMINARES: Destina-se prioritariamente a estudos acadêmicos, experimentações computacionais, ensaios didáticos, verificações preliminares e comparações de resultados (sem vínculo ou endosso da ABNT).
+
+4.4. PROIBIÇÃO COMO FERRAMENTA ÚNICA EM PRODUÇÃO: NÃO deve ser utilizado como única ferramenta de cálculo, estabilidade de taludes, dimensionamento de muros ou validação em projetos destinados à execução ou aplicação profissional definitiva.
+
+4.5. RISCO DE ERROS E LIMITAÇÕES DE MODELAGEM: Pode apresentar erros de codificação, inconsistências matemáticas, simplificações geométricas, instabilidades de convergência e resultados incorretos devido ao seu estágio de desenvolvimento e à ausência de validação profissional abrangente.
+
+4.6. CONFERÊNCIA INDEPENDENTE OBRIGATÓRIA: Exige conferência manual integral de todos os cálculos e entradas, validação física e sondagens de campo (ABNT NBR 6484) conforme as normas técnicas aplicáveis (ABNT NBR 11682, NBR 6122, NBR 6118) e uso complementar de ferramentas consolidadas na Engenharia Civil.
 
 ================================================================================
-5. FINALIDADE AUXILIAR, ISENÇÃO POR USO INDEVIDO E LIMITAÇÃO DE RESPONSABILIDADE
+5. ISENÇÃO DE GARANTIAS, LIMITAÇÃO DE RESPONSABILIDADE E LEGISLAÇÃO APLICÁVEL
 ================================================================================
 
-5.1. O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA" (AS-IS), "COM TODAS AS FALHAS" E "CONFORME DISPONIBILIDADE", DESTINADO EXCLUSIVAMENTE A ESTUDO ACADÊMICO, ENSINO E SIMULAÇÃO PRELIMINAR. POR SUA NATUREZA EXPERIMENTAL, PODE CONTER ERROS DE IMPLEMENTAÇÃO, SIMPLIFICAÇÕES OU DIVERGÊNCIAS NUMÉRICAS, NÃO SERVINDO COMO SOFTWARE DEFINITIVO PARA DECISÕES EM PRODUÇÃO, OBRAS OU AMBIENTES REAIS DE TRABALHO.
+5.1. O SOFTWARE É FORNECIDO GRATUITAMENTE "NO ESTADO EM QUE SE ENCONTRA" ("AS IS"), "COM TODAS AS FALHAS" E "CONFORME DISPONIBILIDADE", SEM GARANTIAS EXPRESSAS OU IMPLÍCITAS DE COMERCIABILIDADE, ADEQUAÇÃO A PROPÓSITO ESPECÍFICO OU AUSÊNCIA DE ERROS (UCC § 2-316, LEI Nº 9.609/1998 ART. 8º E SEÇÕES 15-16 DA GNU AGPLv3).
 
-5.2. O USUÁRIO ASSUME INTEGRALMENTE OS RISCOS QUANTO À UTILIZAÇÃO, CONFERÊNCIA MANUAL OBRIGATÓRIA, VALIDAÇÃO EM OUTRAS FERRAMENTAS CONSOLIDADAS NO MERCADO, ENSAIOS DE CAMPO E RESPONSABILIDADE TÉCNICA PROFISSIONAL (ART/RRT JUNTO AO CREA/CAU). QUALQUER USO DEFINITIVO EM PRODUÇÃO SEM VERIFICAÇÃO EXTERNA INDEPENDENTE CONFIGURA USO INDEVIDO SOB CULPA E RISCO EXCLUSIVOS DO USUÁRIO.
+5.2. NO DIREITO BRASILEIRO (CÓDIGO CIVIL ART. 392 E LEI Nº 8.078/1990): Por tratar-se de aplicativo gratuito ("contrato benéfico"), o Licenciador não responde por simples culpa nem por uso indevido em desacordo com estes avisos (Código Penal art. 256; CDC art. 39, VIII). Eventuais disposições irrenunciáveis aplicáveis do CDC (arts. 24, 25, 46, 51 I, 54 §4º e 101 I), da Lei nº 9.610/1998 e da LGPD permanecem preservadas na extensão estritamente exigida por lei.
 
-5.3. NOS TERMOS DO CÓDIGO CIVIL BRASILEIRO E DAS SEÇÕES 15 E 16 DA GNU AGPLv3, EM NENHUMA HIPÓTESE O LICENCIADOR SERÁ RESPONSÁVEL POR QUAISQUER DANOS DIRETOS, INDIRETOS, INCIDENTAIS, ESPECIAIS, PUNITIVOS OU CONSEQUENCIAIS, INCLUINDO, SEM LIMITAÇÃO, DANOS ESTRUTURAIS OU GEOTÉCNICOS, PERDA DE LUCROS, INTERRUPÇÃO DE NEGÓCIOS OU PERDA DE DADOS DECORRENTES DO USO, USO INDEVIDO OU INCAPACIDADE DE USO DESTE SOFTWARE, RESSALVADOS EVENTUAIS DIREITOS LEGAIS IRRENUNCIÁVEIS QUANDO APLICÁVEIS.
-
-5.4. AS NORMAS DA ABNT CITADAS SÃO DE TITULARIDADE EXCLUSIVA DA ABNT; ESTE SOFTWARE NÃO POSSUI VÍNCULO, CERTIFICAÇÃO OU ENDOSSO DA ABNT.
-
-5.5. A responsabilidade total do Licenciador por eventuais danos comprovados perante o adquirente da versão comercial na Microsoft Store, caso não afastada por lei, limita-se estritamente ao valor efetivamente pago pela licença do aplicativo na referida loja.
-
-================================================================================
-6. LEGISLAÇÃO APLICÁVEL E FORO
-================================================================================
-
-6.1. O presente contrato é regido primordialmente pela legislação da República Federativa do Brasil (Lei nº 9.609/1998, Lei nº 10.406/2002 e Lei nº 12.965/2014).
-
-6.2. Para a resolução de quaisquer controvérsias decorrentes deste EULA, as partes elegem o foro da comarca do domicílio do autor, ressalvadas as disposições protetivas de ordem pública internacionalmente aplicáveis às vendas da plataforma Microsoft Store.
+5.3. JURISDIÇÕES INTERNACIONAIS (UE / REINO UNIDO / EUA): Nenhuma disposição deste EULA exclui ou limita responsabilidade que não possa ser legalmente afastada na jurisdição do usuário, incluindo morte ou lesão corporal causada por negligência comprovada, fraude ou dolo (art. 392 CC, Diretiva UE 2024/2853 e Cyber Resilience Act). Ficam ressalvados os direitos estatutários imperativos do país de residência do usuário.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::core::project::GeoProject;
 use crate::engine::slope::results::SlopeAnalysisReport;
 use crate::locale::translations::Localizer;

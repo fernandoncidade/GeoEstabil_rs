@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use egui::{Color32, Context, CornerRadius, Stroke, Style, Visuals};
 
 /// Tema visual profissional e ergonômico do GeoEstabil

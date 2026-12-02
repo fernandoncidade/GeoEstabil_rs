@@ -4,7 +4,8 @@ version = "2026.11.10"
 edition = "2024"
 rust-version = "1.100.0"
 description = "Editor de Versões e Datas Multi-idioma - GeoEstabil (Rust & egui)"
-authors = ["Fernando Cidade"]
+authors = ["Fernando Nillsson Cidade <linceu_lighthouse@outlook.com>"]
+license = "AGPL-3.0-only"
 
 [[bin]]
 name = "version-editor"

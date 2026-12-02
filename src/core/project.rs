@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::core::types::{RetainingWallModel, SoilLayer, SlopeModel};
 use crate::engine::soils::get_standard_nbr6122_soils;
 use crate::locale::translations::Language;

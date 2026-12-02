@@ -1,5 +1,5 @@
 Project: GEOESTABIL
-Version: 2026.11.22.0 (Cargo: 2026.11.22) | Date: November 22, 2026
+Version: 2026.12.1.0 (Cargo: 2026.12.1) | Date: December 1, 2026
 Author & Copyright Holder: Fernando Nillsson Cidade
 
 Description: Local Desktop Platform for Slope Stability and Retaining Wall Study
@@ -14,8 +14,8 @@ Commitment to Local Privacy (100% Local-First):
 Your data never leaves your computer. GeoEstabil operates 100% offline, without cloud dependency, without telemetry collection, without user accounts, and without external AI or large language models (LLM/RAG).
 
 Licensing, Copyright & Support:
-- Public source code on GitHub (https://github.com/fernandoncidade) licensed under GNU Affero General Public License v3 (GNU AGPLv3): free to study, copy, modify, compile, and distribute provided original credits are retained and modified source code is shared under the same GNU AGPLv3 license, reserving the "GeoEstabil" mark under Section 7(e).
-- Official Microsoft Store binaries distributed under Dual Licensing (Commercial EULA and CLC), exempting commercial purchasers from GNU AGPLv3 source-disclosure obligations for internal use.
+- Public source code on GitHub (https://github.com/fernandoncidade/GeoEstabil_rs) licensed under GNU Affero General Public License v3 (GNU AGPLv3): free to study, copy, modify, compile, and redistribute (including commercially under copyleft) preserving original authorship credits and "GeoEstabil™" name protections (Sections 7c/7e).
+- Original documentation, institutional texts (`src/assets/`), and visual branding copyright-reserved to the author; free official Microsoft Store package governed by EULA and CLC (SALT precedence, zero Microsoft support obligation).
 - Technical support provided exclusively via email at `linceu_lighthouse@outlook.com`, on a reasonable best-effort basis according to the author's availability, without obligation of urgency or fixed SLA.
 
 Academic Study Notice & Legal Disclaimer:

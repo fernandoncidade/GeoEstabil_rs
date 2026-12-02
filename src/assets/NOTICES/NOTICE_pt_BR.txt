@@ -1,6 +1,6 @@
 ====================================================================================
 AVISOS DE TERCEIROS E ATRIBUIÇÕES DE CÓDIGO ABERTO (THIRD-PARTY NOTICES)
-Versão: 2026.11.22.0 | GEOESTABIL
+Versão: 2026.12.1.0 | GEOESTABIL
 ====================================================================================
 
 O GeoEstabil incorpora bibliotecas de código aberto da comunidade Rust, cujos termos de licença permissivos e direitos autorais originais são integralmente preservados e reproduzidos na pasta `src/assets/LICENSES/`.
@@ -19,9 +19,9 @@ O GeoEstabil incorpora bibliotecas de código aberto da comunidade Rust, cujos t
 • moxcms (v0.8.1), pxfm (v0.1.30), zerocopy (v0.8.63), libloading (v0.8.9) — Licenças: BSD-3-Clause / BSD-2-Clause OR Apache-2.0 / ISC.
 • Componentes Unicode (icu_*, zerovec, yoke, tinystr, litemap, writeable) — Licença: Unicode-3.0 | Unicode Consortium / contribuidores ICU4X.
 
-2. COMPATIBILIDADE COM O REGIME DE DUPLO LICENCIAMENTO (AGPLv3 + EULA/CLC)
+2. COMPATIBILIDADE COM A ARQUITETURA HÍBRIDA (AGPLv3 + EULA/CLC GRATUITO)
 ------------------------------------------------------------------------------------
-Nenhuma dependência de terceiros utilizada na árvore de compilação padrão do GeoEstabil impõe copyleft incompatível com o modelo dual (GNU AGPLv3 no código-fonte público e EULA/CLC Comercial para binários MSIX da Microsoft Store): para `self_cell`, elege-se formalmente a opção permissiva `Apache-2.0`. Os textos integrais das licenças (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `Zlib`, `SIL OFL-1.1`, `Ubuntu-1.0`, `Unicode-3.0`, `0BSD`, `Unlicense`, Domínio Público e `GNU AGPLv3`) encontram-se em `src/assets/LICENSES/` e na aba "Licenças".
+Nenhuma dependência de terceiros utilizada na árvore de compilação padrão do GeoEstabil impõe copyleft incompatível com a distribuição sob GNU AGPLv3 no código-fonte público e EULA/CLC gratuito na Microsoft Store: para `self_cell`, elege-se formalmente a opção permissiva `Apache-2.0`. Os textos integrais das 12 licenças aplicáveis (`GNU AGPLv3`, `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `Zlib`, `SIL OFL-1.1`, `Ubuntu-1.0`, `Unicode-3.0` e SQLite em Domínio Público) encontram-se em `src/assets/LICENSES/` e na aba "Licenças".
 
 3. REFERÊNCIAS BIBLIOGRÁFICAS DAS NORMAS TÉCNICAS (ABNT) E PROPRIEDADE INTELECTUAL
 ------------------------------------------------------------------------------------

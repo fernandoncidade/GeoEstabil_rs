@@ -14,8 +14,8 @@
 
 # GeoEstabil — Código de Conduta da Comunidade
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Canal Oficial de Mediação:** `linceu_lighthouse@outlook.com`  
 
 ---
@@ -60,8 +60,8 @@ Casos de conduta abusiva, assédio ou comportamento inaceitável podem ser relat
 
 # GeoEstabil — Community Code of Conduct
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Official Contact:** `linceu_lighthouse@outlook.com`  
 
 ---

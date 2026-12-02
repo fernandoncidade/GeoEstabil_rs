@@ -14,8 +14,8 @@
 
 # GeoEstabil — Política de Segurança e Relato de Vulnerabilidades
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Responsável:** Fernando Nillsson Cidade  
 **Canal Oficial de Contato (Exclusivamente via E-mail):** `linceu_lighthouse@outlook.com`  
 
@@ -27,8 +27,8 @@ Eventuais análises e atualizações voluntárias concentram-se exclusivamente n
 
 | Versão / Version | Status de Análise / Focus |
 | :--- | :---: |
-| `v2026.11.x` | :white_check_mark: |
-| `< v2026.11` | :x: |
+| `v2026.12.x` | :white_check_mark: |
+| `< v2026.12` | :x: |
 
 ---
 
@@ -63,8 +63,8 @@ Caso identifique uma falha de segurança, comportamento inesperado em dependênc
 
 # GeoEstabil — Security Policy & Vulnerability Reporting
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Maintainer:** Fernando Nillsson Cidade  
 **Official Contact Channel (Email Only):** `linceu_lighthouse@outlook.com`  
 
@@ -76,8 +76,8 @@ Voluntary reviews and updates focus solely on the current release line of the re
 
 | Release / Version | Focus Status / Maintained |
 | :--- | :---: |
-| `v2026.11.x` | :white_check_mark: |
-| `< v2026.11` | :x: |
+| `v2026.12.x` | :white_check_mark: |
+| `< v2026.12` | :x: |
 
 ---
 

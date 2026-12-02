@@ -1,8 +1,8 @@
 Política de Privacidade do GeoEstabil
-Última atualização: 22 de novembro de 2026
-Versão: 2026.11.22.0 (Cargo: 2026.11.22)
+Última atualização: 1 de dezembro de 2026
+Versão: 2026.12.1.0 (Cargo: 2026.12.1)
 
-A sua privacidade é fundamental para nós. Esta Política de Privacidade explica quais informações o GeoEstabil ("Software", compreendendo geoestabil.exe e geoestabil-cli.exe) utiliza e, mais importante, como elas permanecem integralmente sob seu controle.
+A sua privacidade é fundamental para nós. Esta Política de Privacidade explica quais informações o GeoEstabil™ ("Software", compreendendo geoestabil.exe e geoestabil-cli.exe) utiliza no aplicativo gratuito e, mais importante, como elas permanecem integralmente sob seu controle.
 
 Ao usar o GeoEstabil, você concorda com as práticas aqui descritas.
 
@@ -12,44 +12,46 @@ O GeoEstabil foi projetado com a privacidade local como pilar central. Todas as 
 
 2. Informações Processadas Localmente pelo Software
 
-Para executar seus cálculos didáticos e gerar memoriais auxiliares de estudo, o Software acessa e processa em memória RAM e armazenamento local os dados inseridos ativamente por você:
+Para executar seus cálculos de estudo e gerar memoriais auxiliares preliminares, o Software acessa e processa em memória RAM e armazenamento local os dados inseridos ativamente por você:
 
  - Dados Técnicos e de Projeto: Título do projeto, localização, nome do cliente, nome de responsável técnico ou identificadores profissionais (CREA/ART) eventualmente informados nos campos editáveis.
  - Parâmetros Geotécnicos e Estruturais: Estratigrafia do talude, coesão, ângulo de atrito, pesos específicos, nível freático, dimensões de muros de arrimo e configurações de cálculo.
- - Dados de Sistema e Preferências Locais: Preferência de idioma, tema visual (Claro/Escuro) e configurações básicas de interface.
+ - Dados de Sistema e Preferências Locais: Preferência de idioma (`language_config.json`), aceite do termo técnico inicial (`disclaimer_ack.json`), tema visual (Claro/Escuro) e configurações básicas de interface.
 
-Embora você possa inserir nomes ou dados pessoais nos campos de relatório do projeto, o Software nunca coleta nem transmite essas informações para fora do seu dispositivo.
+Embora você possa inserir nomes ou identificadores nos campos de relatório do projeto, o Software nunca coleta nem transmite essas informações para fora do seu dispositivo.
 
-3. Uso das Informações
+3. Uso das Informações e Base Legal (Suporte Voluntário)
 
-As informações processadas pelo GeoEstabil são usadas exclusivamente para:
+As informações processadas localmente pelo GeoEstabil são usadas exclusivamente para:
 
  - Executar cálculos numéricos locais de estabilidade de taludes e muros de arrimo;
  - Renderizar gráficos 2D interativos, mapas de calor e diagramas na sua tela;
  - Armazenar o catálogo local de solos e histórico em `%APPDATA%\GeoEstabil\geoestabil.db`;
  - Exportar arquivos de projeto (`.geoestabil`), relatórios HTML/PDF, Markdown ou SVG para pastas escolhidas por você.
 
-4. Armazenamento, Segurança e Microsoft Store
+Se você optar por enviar uma mensagem ao e-mail oficial de suporte (`linceu_lighthouse@outlook.com`), os metadados e o conteúdo da mensagem serão tratados estritamente para responder à sua solicitação (LGPD art. 7º, V/IX; GDPR art. 6º(1)(b)/(f)), com garantia dos direitos do titular (LGPD art. 18; GDPR arts. 15-22 — acesso, retificação e eliminação mediante contato por e-mail).
 
- - Armazenamento: Os dados locais ficam em `%APPDATA%\GeoEstabil\geoestabil.db` e nos arquivos exportados por você. Você tem controle total sobre eles.
+4. Armazenamento, Segurança e Microsoft Store Gratuita
+
+ - Armazenamento: Os dados locais ficam em `%APPDATA%\GeoEstabil\` (`geoestabil.db`, `language_config.json`, `disclaimer_ack.json`) e nos arquivos exportados por você. Você tem controle total sobre eles.
  - Segurança: A segurança dos seus arquivos depende da segurança do seu próprio computador. Como o Software é 100% offline e não abre conexões de rede, não há risco de transmissão remota pelo aplicativo.
- - Compartilhamento: O GeoEstabil não coleta, transmite ou compartilha dados com o desenvolvedor ou terceiros. Se adquirido comercialmente pela Microsoft Store, operações de pagamento, conta Microsoft e eventuais diagnósticos do sistema Windows são tratados de forma independente pela Microsoft Corporation conforme a Declaração de Privacidade da Microsoft (https://www.microsoft.com/pt-br/privacy/privacystatement).
+ - Compartilhamento: O GeoEstabil não coleta, transmite ou compartilha dados com o desenvolvedor ou terceiros. A Microsoft Corporation não fornece política de privacidade substituta pelo autor nem presta suporte técnico ao app; telemetria opcional do Windows ou operações da conta Microsoft na distribuição gratuita da Microsoft Store seguem de forma independente a Declaração de Privacidade da Microsoft (https://www.microsoft.com/pt-br/privacy/privacystatement).
 
 5. Seus Direitos e Controle Total
 
 Você tem controle absoluto sobre seus dados locais. A qualquer momento, você pode:
 
  - Editar, limpar ou excluir projetos (`.geoestabil`) e relatórios exportados;
- - Remover ou reiniciar o banco local `%APPDATA%\GeoEstabil\geoestabil.db`;
- - Desinstalar o Software pelos recursos padrão do Windows.
+ - Remover ou reiniciar os arquivos locais em `%APPDATA%\GeoEstabil\` (`geoestabil.db` e JSONs locais);
+ - Desinstalar o Software de forma limpa pelos recursos padrão do Windows (sem serviços em segundo plano).
 
 6. Ausência de Telemetria e Inteligência Determinística (Sem IA)
 
 O GeoEstabil opera sob a premissa de Privacidade Soberana e Zero Telemetria. O Software não contém analytics remoto, rastreamento de uso, publicidade, envio automático de falhas nem serviços de inteligência artificial ou LLMs em nuvem.
 
-7. Privacidade de Crianças
+7. Privacidade de Crianças e Menores (LGPD Art. 14 / COPPA)
 
-O GeoEstabil é uma ferramenta auxiliar para estudo acadêmico e computacional, não se destinando a crianças menores de 13 anos, e não coleta intencionalmente informações pessoais de menores.
+O GeoEstabil é uma ferramenta técnica auxiliar para estudo acadêmico universitário e experimentação computacional, NÃO sendo direcionado a crianças menores de 13 anos (nem coletando dados pessoais de menores de idade). Caso algum responsável identifique envio involuntário de e-mail por menor de 13 anos para o suporte, o registro será prontamente excluído mediante solicitação.
 
 8. Alterações nesta Política
 
@@ -57,9 +59,9 @@ Esta Política de Privacidade pode ser atualizada ocasionalmente mediante atuali
 
 9. Contato, Suporte e Aviso Legal
 
-Todo contato sobre esta Política de Privacidade ou dúvidas sobre o Software deve ser encaminhado exclusivamente por e-mail, atendido em regime de melhor esforço conforme a disponibilidade do autor e sem obrigação de urgência:
+Todo contato sobre esta Política de Privacidade, exercício de direitos LGPD/GDPR ou dúvidas sobre o Software gratuito deve ser encaminhado exclusivamente por e-mail, atendido em regime de melhor esforço conforme a disponibilidade do autor e sem obrigação de urgência:
 
 Fernando Nillsson Cidade
 E-mail oficial: linceu_lighthouse@outlook.com
 
-Aviso de Uso: O GeoEstabil é uma ferramenta auxiliar de estudo acadêmico fornecida "no estado em que se encontra" (as-is) e pode conter erros. Não deve ser usado como software definitivo em produção, exigindo conferência manual e validação em ferramentas consolidadas no mercado, ficando o autor isento de responsabilidade por uso indevido.
+Aviso de Uso: O GeoEstabil é uma ferramenta auxiliar de estudo acadêmico fornecida "no estado em que se encontra" (as-is) e pode conter erros. Não deve ser usado como ferramenta única nem como software definitivo em produção, exigindo conferência manual completa, sondagens e validação em ferramentas consolidadas de mercado sob supervisão de profissional habilitado, ficando o autor isento de responsabilidade por uso indevido.

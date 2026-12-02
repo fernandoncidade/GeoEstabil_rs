@@ -1,4 +1,4 @@
-# Notas de Lançamento / Release Notes — `v2026.11.22.0` (GeoEstabil)
+# Notas de Lançamento / Release Notes — `v2026.12.1.0` (GeoEstabil)
 
 <p align="center">
   <b>Selecione o idioma / Select language:</b><br>
@@ -6,10 +6,10 @@
 </p>
 
 <details>
-<summary><strong id="ptbr">🇧🇷 Português (BR) — Marco Inicial `v2026.11.22.0`</strong></summary><br>
+<summary><strong id="ptbr">🇧🇷 Português (BR) — Marco Inicial `v2026.12.1.0`</strong></summary><br>
 
-**Data de Lançamento:** 22 de novembro de 2026  
-**Versão Semântica (Cargo):** `2026.11.22` | **Versão Empacotada:** `2026.11.22.0`  
+**Data de Lançamento:** 1 de dezembro de 2026  
+**Versão Semântica (Cargo):** `2026.12.1` | **Versão Empacotada:** `2026.12.1.0`  
 **Autor:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)
 
 ## Novidades Principais
@@ -31,10 +31,10 @@
 </details>
 
 <details>
-<summary><strong id="english-us">🇺🇸 English (US) — Initial Release `v2026.11.22.0`</strong></summary><br>
+<summary><strong id="english-us">🇺🇸 English (US) — Initial Release `v2026.12.1.0`</strong></summary><br>
 
-**Release Date:** November 22, 2026  
-**Semantic Version (Cargo):** `2026.11.22` | **Packaged Version:** `2026.11.22.0`  
+**Release Date:** December 1, 2026  
+**Semantic Version (Cargo):** `2026.12.1` | **Packaged Version:** `2026.12.1.0`  
 **Author:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)
 
 ## Core Highlights

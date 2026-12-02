@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::core::types::{SlopeAnalysisMethod, SlopeModel};
 use crate::engine::slope::bishop::calculate_bishop;
 use crate::engine::slope::fellenius::calculate_fellenius;

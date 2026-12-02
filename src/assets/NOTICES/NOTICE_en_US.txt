@@ -1,6 +1,6 @@
 ====================================================================================
 THIRD-PARTY SOFTWARE NOTICES AND OPEN-SOURCE ATTRIBUTIONS
-Version: 2026.11.22.0 | GEOESTABIL
+Version: 2026.12.1.0 | GEOESTABIL
 ====================================================================================
 
 GeoEstabil incorporates third-party open-source Rust crates whose permissive license terms and original copyright notices are preserved and reproduced in full under `src/assets/LICENSES/`.
@@ -19,9 +19,9 @@ GeoEstabil incorporates third-party open-source Rust crates whose permissive lic
 • moxcms (v0.8.1), pxfm (v0.1.30), zerocopy (v0.8.63), libloading (v0.8.9) — Licenses: BSD-3-Clause / BSD-2-Clause OR Apache-2.0 / ISC.
 • Unicode crates (icu_*, zerovec, yoke, tinystr, litemap, writeable) — License: Unicode-3.0 | Unicode Consortium / ICU4X contributors.
 
-2. COMPATIBILITY WITH THE DUAL-LICENSING FRAMEWORK (AGPLv3 + EULA/CLC)
+2. COMPATIBILITY WITH THE HYBRID LICENSING FRAMEWORK (AGPLv3 + FREE EULA/CLC)
 ------------------------------------------------------------------------------------
-No third-party dependency in GeoEstabil's default build tree imposes copyleft obligations incompatible with our dual-licensing model (GNU AGPLv3 for public source code and Commercial EULA/CLC for Microsoft Store MSIX binaries): for `self_cell`, the permissive `Apache-2.0` option is formally elected. Full license texts (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `Zlib`, `SIL OFL-1.1`, `Ubuntu-1.0`, `Unicode-3.0`, `0BSD`, `Unlicense`, Public Domain, and `GNU AGPLv3`) are included in `src/assets/LICENSES/` and accessible in the "Licenses" tab.
+No third-party dependency in GeoEstabil's default build tree imposes copyleft obligations incompatible with GNU AGPLv3 source licensing and our free Microsoft Store EULA/CLC: for `self_cell`, the permissive `Apache-2.0` option is formally elected. Full texts of the 12 applicable licenses (`GNU AGPLv3`, `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `Zlib`, `SIL OFL-1.1`, `Ubuntu-1.0`, `Unicode-3.0`, and SQLite Public Domain) are bundled under `src/assets/LICENSES/` and accessible in the "Licenses" tab.
 
 3. BIBLIOGRAPHIC REFERENCES OF TECHNICAL STANDARDS (ABNT) & INTELLECTUAL PROPERTY
 ------------------------------------------------------------------------------------

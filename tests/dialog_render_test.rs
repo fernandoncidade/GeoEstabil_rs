@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use eframe::egui;
 use geoestabil_rs::locale::manual::get_manual_sections;
 use geoestabil_rs::locale::translations::{Language, Localizer};
@@ -538,7 +541,7 @@ fn test_portable_assets_and_store_icons_present() {
         "NOTICES/NOTICE_en_US.txt",
         "RELEASE/RELEASE NOTES_pt_BR.txt",
         "RELEASE/RELEASE NOTES_en_US.txt",
-        "COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt",
+        "COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt",
         "COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt",
         "LICENSES/GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt",
     ] {
@@ -556,8 +559,11 @@ fn test_dual_licensing_and_microsoft_compliance_invariants() {
         .expect("Failed to read Privacy_Policy_pt_BR.txt");
     let privacy_en = std::fs::read_to_string(manifest_dir.join("src/assets/PRIVACY_POLICY/Privacy_Policy_en_US.txt"))
         .expect("Failed to read Privacy_Policy_en_US.txt");
-    for privacy in [&privacy_pt, &privacy_en] {
-        assert!(privacy.contains("https://www.microsoft.com/pt-br/privacy/privacystatement"));
+    for (privacy, expected_url) in [
+        (&privacy_pt, "https://www.microsoft.com/pt-br/privacy/privacystatement"),
+        (&privacy_en, "https://www.microsoft.com/en-us/privacy/privacystatement"),
+    ] {
+        assert!(privacy.contains(expected_url), "Missing Store privacy URL {expected_url}");
         assert!(privacy.contains("linceu_lighthouse@outlook.com"));
         assert!(privacy.contains("geoestabil.db"));
     }
@@ -571,11 +577,23 @@ fn test_dual_licensing_and_microsoft_compliance_invariants() {
     let clc_en = std::fs::read_to_string(manifest_dir.join("src/assets/CLC/CLC_en_US - GeoEstabil.txt"))
         .expect("Failed to read CLC_en_US");
 
-    for commercial_doc in [&eula_pt, &eula_en, &clc_pt, &clc_en] {
-        assert!(commercial_doc.contains("AGPLv3"));
-        assert!(commercial_doc.contains("linceu_lighthouse@outlook.com"));
-        assert!(commercial_doc.contains("https://www.microsoft.com/pt-br/privacy/privacystatement"));
-        assert!(!commercial_doc.contains("SALT"));
+    assert!(eula_pt.chars().count() < 10_000, "EULA PT exceeds 10k char Store cap");
+    assert!(eula_en.chars().count() < 10_000, "EULA EN exceeds 10k char Store cap");
+
+    for (legal_doc, expected_url) in [
+        (&eula_pt, "https://www.microsoft.com/pt-br/privacy/privacystatement"),
+        (&eula_en, "https://www.microsoft.com/en-us/privacy/privacystatement"),
+        (&clc_pt, "https://www.microsoft.com/pt-br/privacy/privacystatement"),
+        (&clc_en, "https://www.microsoft.com/en-us/privacy/privacystatement"),
+    ] {
+        let lower = legal_doc.to_lowercase();
+        assert!(legal_doc.contains("AGPLv3"));
+        assert!(legal_doc.contains("linceu_lighthouse@outlook.com"));
+        assert!(legal_doc.contains(expected_url));
+        assert!(legal_doc.contains("SALT"));
+        assert!(!lower.contains("reembolso"));
+        assert!(!lower.contains("valor pago"));
+        assert!(!lower.contains("amount paid"));
     }
     assert!(eula_pt.to_lowercase().contains("disponibilidade") && eula_pt.to_lowercase().contains("urgência"));
     assert!(eula_en.to_lowercase().contains("availability") && eula_en.to_lowercase().contains("urgency"));
@@ -592,7 +610,7 @@ fn test_dual_licensing_and_microsoft_compliance_invariants() {
         ("src/assets/ABOUT/History_APP_en_US.txt", false),
         ("src/assets/CLC/CLC_pt_BR - GeoEstabil.txt", true),
         ("src/assets/CLC/CLC_en_US - GeoEstabil.txt", false),
-        ("src/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt", true),
+        ("src/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt", true),
         ("src/assets/COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt", false),
         ("src/assets/EULA/EULA_pt_BR - GeoEstabil.txt", true),
         ("src/assets/EULA/EULA_en_US - GeoEstabil.txt", false),
@@ -622,10 +640,13 @@ fn test_dual_licensing_and_microsoft_compliance_invariants() {
         }
     }
 
-    // 2. Validate dedicated docs exist, removed complex docs stay absent, and zero unrelated template names remain
-    assert!(!manifest_dir.join("docs/CLA.md").exists(), "Removed complex CLA doc must not reappear");
+    // 2. Validate dedicated CLA & Privacy docs exist, MSIX complex guide stays absent, and zero unrelated template names remain
+    assert!(manifest_dir.join("docs/CLA.md").exists(), "docs/CLA.md must exist");
+    assert!(manifest_dir.join("docs/privacy-policy.md").exists(), "docs/privacy-policy.md must exist");
     assert!(!manifest_dir.join("docs/microsoft-store-msix.md").exists(), "Removed complex MSIX guide must not reappear");
     for doc_rel in [
+        "docs/CLA.md",
+        "docs/privacy-policy.md",
         "docs/licensing.md",
         "docs/security-model.md",
         "docs/compliance.md",
@@ -653,7 +674,7 @@ fn test_bilingual_documentation_exact_line_count_parity() {
         ("src/assets/ABOUT/History_APP_pt_BR.txt", "src/assets/ABOUT/History_APP_en_US.txt"),
         ("src/assets/CLC/CLC_pt_BR - GeoEstabil.txt", "src/assets/CLC/CLC_en_US - GeoEstabil.txt"),
         (
-            "src/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt",
+            "src/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt",
             "src/assets/COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt",
         ),
         ("src/assets/EULA/EULA_pt_BR - GeoEstabil.txt", "src/assets/EULA/EULA_en_US - GeoEstabil.txt"),
@@ -696,10 +717,12 @@ fn test_bilingual_documentation_exact_line_count_parity() {
         "OBSERVACAO.md",
         "docs/architecture.md",
         "docs/cli-reference.md",
+        "docs/CLA.md",
         "docs/compliance.md",
         "docs/licensing.md",
         "docs/MIGRATION_REPORT.md",
-        "docs/release-v2026.11.22.0.md",
+        "docs/privacy-policy.md",
+        "docs/release-v2026.12.1.0.md",
         "docs/security-model.md",
         "docs/suggested-issues.md",
         "docs/user-guide.md",

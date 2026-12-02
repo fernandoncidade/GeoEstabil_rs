@@ -1,4 +1,4 @@
-# Referências Técnicas e Aviso Legal / Technical References & Legal Disclaimer — GeoEstabil (`v2026.11.22.0`)
+# Referências Técnicas e Aviso Legal / Technical References & Legal Disclaimer — GeoEstabil (`v2026.12.1.0`)
 
 <p align="center">
   <b>Selecione o idioma / Select language:</b><br>
@@ -14,8 +14,8 @@ Este documento resume as referências bibliográficas das normas técnicas imple
 
 | Aspecto | Tratamento Simples no GeoEstabil |
 |---|---|
-| **Código Aberto (GitHub)** | **GNU AGPLv3** ([`LICENSE`](../LICENSE)), permitindo livre uso, estudo, modificação e compartilhamento sob os mesmos termos (com proteção nominal de marca pela Seção 7e). |
-| **Edição Comercial (Microsoft Store)** | Regida por **EULA** (`src/assets/EULA/`) e **CLC** (`src/assets/CLC/`), preservando eventuais direitos legais irrenunciáveis aplicáveis sem compromissos de SLA. |
+| **Código-Fonte (GitHub)** | **GNU AGPLv3** ([`LICENSE`](../LICENSE)), permitindo livre uso, estudo, modificação e redistribuição sob copyleft (com proteção autoral/nominal pelas Seções 7c/7e e ativos em `docs/`/`src/assets/` reservados). |
+| **App Gratuito (Microsoft Store)** | Regido por **EULA Oficial** (`src/assets/EULA/`), **CLC** (`src/assets/CLC/`) e **SALT** da Microsoft Store (100% gratuito, sem suporte nem privacidade pela Microsoft). |
 | **Execução e Privacidade** | Arquitetura **100% Local-First e Offline** (`docs/security-model.md`), sem coleta de dados, sem nuvem e sem telemetria; armazenamento local em `%APPDATA%\GeoEstabil\geoestabil.db`. |
 | **Canal Oficial de Suporte** | Atendimento prestado **exclusivamente por e-mail (`linceu_lighthouse@outlook.com`)**, **conforme a disponibilidade do autor e sem obrigação de urgência**. |
 
@@ -44,8 +44,8 @@ This document summarizes the technical standard references used for educational 
 
 | Aspect | Simple Handling in GeoEstabil |
 |---|---|
-| **Open Source (GitHub)** | **GNU AGPLv3** ([`LICENSE`](../LICENSE)), allowing free use, study, modification, and sharing under the same license (with Section 7(e) brand protection). |
-| **Commercial Edition (Microsoft Store)** | Governed by **EULA** (`src/assets/EULA/`) and **CLC** (`src/assets/CLC/`), preserving applicable non-waivable statutory rights without SLA commitments. |
+| **Source Code (GitHub)** | **GNU AGPLv3** ([`LICENSE`](../LICENSE)), permitting free use, study, modification, and redistribution under copyleft (with Section 7(c)/(e) name protection and copyright-reserved `docs/`/`src/assets/`). |
+| **Free App (Microsoft Store)** | Governed by our **Official EULA** (`src/assets/EULA/`), **CLC** (`src/assets/CLC/`), and Microsoft Store **SALT** (100% free, zero Microsoft support or privacy coverage). |
 | **Execution & Privacy** | **100% Local-First & Offline** architecture (`docs/security-model.md`) with zero data collection, cloud calls, or telemetry; local storage in `%APPDATA%\GeoEstabil\geoestabil.db`. |
 | **Official Support Channel** | Assistance handled **exclusively via email (`linceu_lighthouse@outlook.com`)**, **according to author availability and with no obligation of urgency**. |
 

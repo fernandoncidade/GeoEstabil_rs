@@ -1,8 +1,11 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::locale::translations::Localizer;
 use crate::ui::dialogs::doc_renderer::{build_highlighted_job, count_matches_ci};
 use crate::ui::dialogs::modeless::{show_modeless_dialog, ModelessState};
 use crate::ui::theme::GeoEstabilTheme;
-use crate::utils::paths::{load_asset_bytes_or, load_asset_text_or};
+use crate::utils::paths::{load_asset_text_or, resolver_caminho_asset};
 use eframe::egui;
 
 struct LicenseEntry {
@@ -20,100 +23,76 @@ impl LicenseEntry {
 
 const LICENSE_ENTRIES: &[LicenseEntry] = &[
     LicenseEntry {
-        label_pt: "GNU AGPLv3 (Repositório GitHub — Licença Principal do Projeto)",
-        label_en: "GNU AGPLv3 (GitHub Repository — Primary Project License)",
+        label_pt: "GNU AGPLv3 (Repositório GitHub — Licença Principal do Código-Fonte)",
+        label_en: "GNU AGPLv3 (GitHub Repository — Primary Source Code License)",
         rel_path: "LICENSES/GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt",
-        fallback: include_str!("../../assets/LICENSES/GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt"),
+        fallback: "GNU Affero General Public License v3.0 (AGPL-3.0-only). Consulte o arquivo LICENSE na raiz do repositório.",
     },
     LicenseEntry {
         label_pt: "Apache License 2.0 (wgpu, winit, egui, self_cell)",
         label_en: "Apache License 2.0 (wgpu, winit, egui, self_cell)",
         rel_path: "LICENSES/Apache License Version 2.0.txt",
-        fallback: include_str!("../../assets/LICENSES/Apache License Version 2.0.txt"),
+        fallback: "Apache License, Version 2.0 (SPDX: Apache-2.0). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "MIT License (egui, rusqlite, rfd, serde, rayon)",
         label_en: "MIT License (egui, rusqlite, rfd, serde, rayon)",
         rel_path: "LICENSES/MIT License.txt",
-        fallback: include_str!("../../assets/LICENSES/MIT License.txt"),
+        fallback: "MIT License (SPDX: MIT). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "BSD 3-Clause License (moxcms, pxfm)",
         label_en: "BSD 3-Clause License (moxcms, pxfm)",
         rel_path: "LICENSES/BSD License Clause-3.txt",
-        fallback: include_str!("../../assets/LICENSES/BSD License Clause-3.txt"),
+        fallback: "BSD 3-Clause License (SPDX: BSD-3-Clause). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "BSD 2-Clause License (zerocopy)",
         label_en: "BSD 2-Clause License (zerocopy)",
         rel_path: "LICENSES/BSD License Clause-2.txt",
-        fallback: include_str!("../../assets/LICENSES/BSD License Clause-2.txt"),
+        fallback: "BSD 2-Clause License (SPDX: BSD-2-Clause). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "Boost Software License 1.0 (clipboard-win)",
         label_en: "Boost Software License 1.0 (clipboard-win)",
         rel_path: "LICENSES/Boost Software License 1.0.txt",
-        fallback: include_str!("../../assets/LICENSES/Boost Software License 1.0.txt"),
+        fallback: "Boost Software License 1.0 (SPDX: BSL-1.0). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "ISC License (libloading)",
         label_en: "ISC License (libloading)",
         rel_path: "LICENSES/ISC LICENSE.txt",
-        fallback: include_str!("../../assets/LICENSES/ISC LICENSE.txt"),
+        fallback: "ISC License (SPDX: ISC). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "Zlib License (foldhash / miniz)",
         label_en: "Zlib License (foldhash / miniz)",
         rel_path: "LICENSES/Zlib License.txt",
-        fallback: include_str!("../../assets/LICENSES/Zlib License.txt"),
+        fallback: "zlib License (SPDX: Zlib). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "Unicode License v3 (icu4x crates)",
         label_en: "Unicode License v3 (icu4x crates)",
         rel_path: "LICENSES/Unicode License v3.txt",
-        fallback: include_str!("../../assets/LICENSES/Unicode License v3.txt"),
+        fallback: "Unicode License v3 (SPDX: Unicode-3.0). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "SIL Open Font License 1.1 (epaint fonts)",
         label_en: "SIL Open Font License 1.1 (epaint fonts)",
         rel_path: "LICENSES/SIL Open Font License 1.1.txt",
-        fallback: include_str!("../../assets/LICENSES/SIL Open Font License 1.1.txt"),
+        fallback: "SIL Open Font License 1.1 (SPDX: OFL-1.1). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "Ubuntu Font Licence 1.0 (epaint default font)",
         label_en: "Ubuntu Font Licence 1.0 (epaint default font)",
         rel_path: "LICENSES/Ubuntu Font Licence 1.0.txt",
-        fallback: include_str!("../../assets/LICENSES/Ubuntu Font Licence 1.0.txt"),
+        fallback: "Ubuntu Font Licence 1.0 (SPDX: Ubuntu-font-1.0). Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
     LicenseEntry {
         label_pt: "SQLite Public Domain Dedication",
         label_en: "SQLite Public Domain Dedication",
         rel_path: "LICENSES/SQLite Is Public Domain.txt",
-        fallback: include_str!("../../assets/LICENSES/SQLite Is Public Domain.txt"),
-    },
-    LicenseEntry {
-        label_pt: "GNU GPLv3 (Referência de Compatibilidade)",
-        label_en: "GNU GPLv3 (Compatibility Reference)",
-        rel_path: "LICENSES/GNU GENERAL PUBLIC LICENSE Version 3.txt",
-        fallback: include_str!("../../assets/LICENSES/GNU GENERAL PUBLIC LICENSE Version 3.txt"),
-    },
-    LicenseEntry {
-        label_pt: "GNU LGPLv3 (Referência)",
-        label_en: "GNU LGPLv3 (Reference)",
-        rel_path: "LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 3.txt",
-        fallback: include_str!("../../assets/LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 3.txt"),
-    },
-    LicenseEntry {
-        label_pt: "GNU LGPLv2.1 (Referência)",
-        label_en: "GNU LGPLv2.1 (Reference)",
-        rel_path: "LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 2.1.txt",
-        fallback: include_str!("../../assets/LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 2.1.txt"),
-    },
-    LicenseEntry {
-        label_pt: "Python Software Foundation License (Referência)",
-        label_en: "Python Software Foundation License (Reference)",
-        rel_path: "LICENSES/PYTHON SOFTWARE FOUNDATION LICENSE.txt",
-        fallback: include_str!("../../assets/LICENSES/PYTHON SOFTWARE FOUNDATION LICENSE.txt"),
+        fallback: "SQLite Public Domain Dedication. Disponível em src/assets/LICENSES/ na distribuição oficial.",
     },
 ];
 
@@ -160,11 +139,19 @@ impl AboutDialog {
         if self.logo_texture.is_some() {
             return;
         }
-        let embedded = include_bytes!("../../assets/icons/geoestabil.png");
-        let bytes = load_asset_bytes_or("icons/geoestabil.png", embedded);
-        let decoded = image::load_from_memory(bytes.as_ref())
-            .or_else(|_| image::load_from_memory(embedded));
-        if let Ok(img) = decoded {
+        let disk_bytes = resolver_caminho_asset("icons/geoestabil.png")
+            .and_then(|p| std::fs::read(p).ok());
+        #[cfg(feature = "official-branding")]
+        let decoded = disk_bytes
+            .as_deref()
+            .and_then(|b| image::load_from_memory(b).ok())
+            .or_else(|| image::load_from_memory(include_bytes!("../../assets/icons/geoestabil.png")).ok());
+        #[cfg(not(feature = "official-branding"))]
+        let decoded = disk_bytes
+            .as_deref()
+            .and_then(|b| image::load_from_memory(b).ok());
+
+        if let Some(img) = decoded {
             let rgba = img.to_rgba8();
             let size = [rgba.width() as usize, rgba.height() as usize];
             let color_img = egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw());
@@ -185,15 +172,11 @@ impl AboutDialog {
         let pt = localizer.is_pt();
         match self.selected_tab {
             0 => Self::load_asset_text(
+                if pt { "ABOUT/ABOUT_pt_BR.txt" } else { "ABOUT/ABOUT_en_US.txt" },
                 if pt {
-                    "ABOUT/ABOUT_pt_BR.txt"
+                    "GeoEstabil v2026.11.22.0 — Código-fonte licenciado sob GNU AGPLv3 (AGPL-3.0-only).\nFerramenta auxiliar para estudo acadêmico; confira todos os cálculos manualmente."
                 } else {
-                    "ABOUT/ABOUT_en_US.txt"
-                },
-                if pt {
-                    include_str!("../../assets/ABOUT/ABOUT_pt_BR.txt")
-                } else {
-                    include_str!("../../assets/ABOUT/ABOUT_en_US.txt")
+                    "GeoEstabil v2026.11.22.0 — Source code licensed under GNU AGPLv3 (AGPL-3.0-only).\nAuxiliary academic study tool; verify all calculations manually."
                 },
             ),
             1 => {
@@ -201,119 +184,97 @@ impl AboutDialog {
                     "AUTORIA, LICENCIAMENTO E CANAL OFICIAL DE SUPORTE\n\n\
                      • Desenvolvedor e Titular Exclusivo: Fernando Nillsson Cidade\n\
                      • E-mail Oficial de Suporte: linceu_lighthouse@outlook.com\n\
-                     • Código-Fonte Oficial (GNU AGPLv3): https://github.com/fernandoncidade\n\
+                     • Código-Fonte Oficial (GNU AGPLv3): https://github.com/fernandoncidade/GeoEstabil_rs\n\
                      • AppUserModelID (Windows 11): fernandoncidade.GeoEstabil\n\n\
                      POLÍTICA DE SUPORTE E PRIVACIDADE LOCAL:\n\
                      • Canal Único de Atendimento: O suporte ocorre exclusivamente via e-mail (linceu_lighthouse@outlook.com), em regime de melhor esforço conforme a disponibilidade do autor e sem obrigação de urgência, prazo mínimo ou SLA (sem atendimento telefônico, acesso remoto ou consultoria).\n\
-                     • Privacidade Local (100% Offline): O GeoEstabil processa tudo localmente no dispositivo do usuário, sem telemetria e sem conexão externa; aquisições na Microsoft Store seguem as regras de faturamento e privacidade da própria plataforma Microsoft.\n\
-                     • Uso Exclusivamente Acadêmico (AS IS): Ferramenta auxiliar voltada a estudo acadêmico, ensino e experimentação computacional, podendo conter erros numéricos. Não substitui conferência manual, ferramentas consolidadas de mercado ou profissional habilitado (ART/RRT), ficando o autor isento por qualquer uso indevido ou aplicação definitiva em produção.\n\n\
-                     MODELO SIMPLES DE DUPLO LICENCIAMENTO:\n\
-                     1) Código-Fonte Público (GitHub) -> GNU AGPLv3 (AGPL-3.0-only), permitindo uso, estudo, modificação e compartilhamento sob a mesma licença, com proteção nominal de nome e marca (Seção 7e).\n\
-                     2) Binários Microsoft Store -> EULA Comercial (src/assets/EULA/) e CLC (src/assets/CLC/), preservando direitos legais irrenunciáveis aplicáveis."
+                     • Privacidade Local (100% Offline): O GeoEstabil processa tudo localmente no dispositivo do usuário, sem telemetria e sem conexão externa; instalações gratuitas pela Microsoft Store seguem as políticas próprias da Microsoft.\n\
+                     • Uso Exclusivamente Auxiliar e Acadêmico (AS IS): Ferramenta auxiliar gratuita voltada a estudos, ensino e experimentação, não substituindo Engenheiro habilitado (ART/RRT), conferência manual, ferramentas consolidadas nem sondagens de campo.\n\n\
+                     ARQUITETURA HÍBRIDA DE LICENCIAMENTO:\n\
+                     1) Código-Fonte Público (GitHub) -> GNU AGPLv3 (AGPL-3.0-only), permitindo estudo, modificação e redistribuição (inclusive comercial) sob copyleft, com proteção de nome/identidade autoral (Seções 7c/7e).\n\
+                     2) Documentação, Marcas e Ícones Originais (`src/assets/`, `docs/`) -> Todos os direitos reservados ao autor; forks devem fornecer sua própria documentação e identidade visual.\n\
+                     3) Binário Gratuito na Microsoft Store -> Regido pelo EULA Oficial e CLC (src/assets/EULA/, src/assets/CLC/), preservando direitos legais irrenunciáveis e precedência dos termos da Store."
                         .to_string()
                 } else {
                     "AUTHORSHIP, LICENSING & OFFICIAL SUPPORT CHANNEL\n\n\
                      • Developer & Exclusive Copyright Holder: Fernando Nillsson Cidade\n\
                      • Official Support Email: linceu_lighthouse@outlook.com\n\
-                     • Open-Source Repository (GNU AGPLv3): https://github.com/fernandoncidade\n\
+                     • Open-Source Repository (GNU AGPLv3): https://github.com/fernandoncidade/GeoEstabil_rs\n\
                      • Windows AppUserModelID: fernandoncidade.GeoEstabil\n\n\
                      SUPPORT POLICY & LOCAL PRIVACY:\n\
                      • Single Support Channel: Technical support is provided exclusively via email (linceu_lighthouse@outlook.com), on a best-effort basis according to the author's availability and with no obligation of urgency, timeline, or SLA (no phone support, remote access, or engineering consulting).\n\
-                     • Local Privacy (100% Offline): GeoEstabil runs strictly locally on the user's computer with zero telemetry or network traffic; Microsoft Store purchases follow Microsoft's own billing and privacy policies.\n\
-                     • Academic Study Use Only (AS IS): Auxiliary tool intended for academic study, teaching, and computational experimentation, which may contain bugs or numerical limitations. It does not replace manual checks, established market tools, or licensed professionals (ART/RRT), and the author is exempt from any improper or production use.\n\n\
-                     SIMPLE DUAL-LICENSING FRAMEWORK:\n\
-                     1) Public Source Code (GitHub) -> GNU AGPLv3 (AGPL-3.0-only), permitting free use, study, modification, and sharing under the same license, with Section 7(e) name/trademark protection.\n\
-                     2) Commercial Microsoft Store Builds -> Commercial EULA (src/assets/EULA/) and CLC (src/assets/CLC/), preserving non-waivable statutory rights where applicable."
+                     • Local Privacy (100% Offline): GeoEstabil runs strictly locally on the user's computer with zero telemetry or network traffic; free Microsoft Store downloads follow Microsoft's own platform policies.\n\
+                     • Auxiliary & Academic Use Only (AS IS): Free auxiliary tool intended for study, teaching, and experimentation; does not replace licensed engineers (ART/RRT), manual verification, established market tools, or field borings.\n\n\
+                     HYBRID LICENSING ARCHITECTURE:\n\
+                     1) Public Source Code (GitHub) -> GNU AGPLv3 (AGPL-3.0-only), permitting study, modification, and redistribution (including commercial) under copyleft, preserving attribution and name/mark restrictions (Sections 7c/7e).\n\
+                     2) Original Docs, Marks & Icons (`src/assets/`, `docs/`) -> All rights reserved to the original author; forks must author their own documentation and branding.\n\
+                     3) Free Microsoft Store Package -> Governed by the Official EULA and CLC (src/assets/EULA/, src/assets/CLC/), preserving non-waivable statutory rights and Microsoft Store SALT precedence."
                         .to_string()
                 }
             }
             2 => {
                 if self.selected_history_sub == 0 {
                     Self::load_asset_text(
+                        if pt { "ABOUT/History_APP_pt_BR.txt" } else { "ABOUT/History_APP_en_US.txt" },
                         if pt {
-                            "ABOUT/History_APP_pt_BR.txt"
+                            "Histórico técnico indisponível em compilação derivada neutra (AGPL-3.0-only)."
                         } else {
-                            "ABOUT/History_APP_en_US.txt"
-                        },
-                        if pt {
-                            include_str!("../../assets/ABOUT/History_APP_pt_BR.txt")
-                        } else {
-                            include_str!("../../assets/ABOUT/History_APP_en_US.txt")
+                            "Technical history asset omitted in neutral source build (AGPL-3.0-only)."
                         },
                     )
                 } else {
                     Self::load_asset_text(
+                        if pt { "RELEASE/RELEASE NOTES_pt_BR.txt" } else { "RELEASE/RELEASE NOTES_en_US.txt" },
                         if pt {
-                            "RELEASE/RELEASE NOTES_pt_BR.txt"
+                            "Notas de lançamento indisponíveis em compilação derivada neutra (AGPL-3.0-only)."
                         } else {
-                            "RELEASE/RELEASE NOTES_en_US.txt"
-                        },
-                        if pt {
-                            include_str!("../../assets/RELEASE/RELEASE NOTES_pt_BR.txt")
-                        } else {
-                            include_str!("../../assets/RELEASE/RELEASE NOTES_en_US.txt")
+                            "Release notes asset omitted in neutral source build (AGPL-3.0-only)."
                         },
                     )
                 }
             }
             3 => Self::load_asset_text(
+                if pt { "EULA/EULA_pt_BR - GeoEstabil.txt" } else { "EULA/EULA_en_US - GeoEstabil.txt" },
                 if pt {
-                    "EULA/EULA_pt_BR - GeoEstabil.txt"
+                    "Contrato oficial aplicável apenas ao pacote gratuito da Microsoft Store. Compilações a partir do código-fonte seguem a GNU AGPLv3 (arquivo LICENSE)."
                 } else {
-                    "EULA/EULA_en_US - GeoEstabil.txt"
-                },
-                if pt {
-                    include_str!("../../assets/EULA/EULA_pt_BR - GeoEstabil.txt")
-                } else {
-                    include_str!("../../assets/EULA/EULA_en_US - GeoEstabil.txt")
+                    "Official End User License Agreement applies solely to the free Microsoft Store package. Source builds are governed by GNU AGPLv3 (see root LICENSE)."
                 },
             ),
             4 => Self::load_asset_text(
+                if pt { "CLC/CLC_pt_BR - GeoEstabil.txt" } else { "CLC/CLC_en_US - GeoEstabil.txt" },
                 if pt {
-                    "CLC/CLC_pt_BR - GeoEstabil.txt"
+                    "Cláusulas de Limitação de Responsabilidade e Escopo (CLC) aplicáveis à distribuição oficial gratuita. Uso exclusivamente auxiliar (AS IS)."
                 } else {
-                    "CLC/CLC_en_US - GeoEstabil.txt"
-                },
-                if pt {
-                    include_str!("../../assets/CLC/CLC_pt_BR - GeoEstabil.txt")
-                } else {
-                    include_str!("../../assets/CLC/CLC_en_US - GeoEstabil.txt")
+                    "Liability Limitation Clauses and Licensing Clarification (CLC) applicable to the free official distribution. Strictly auxiliary AS-IS use."
                 },
             ),
             5 => Self::load_asset_text(
                 if pt {
-                    "COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt"
+                    "COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt"
                 } else {
                     "COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt"
                 },
                 if pt {
-                    include_str!("../../assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt")
+                    "Código-fonte: Copyright (C) 2025-2026 Fernando Nillsson Cidade — GNU AGPLv3 (AGPL-3.0-only). Documentação e marcas originais reservadas ao autor."
                 } else {
-                    include_str!("../../assets/COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt")
+                    "Source code: Copyright (C) 2025-2026 Fernando Nillsson Cidade — GNU AGPLv3 (AGPL-3.0-only). Original docs and branding reserved."
                 },
             ),
             6 => Self::load_asset_text(
+                if pt { "PRIVACY_POLICY/Privacy_Policy_pt_BR.txt" } else { "PRIVACY_POLICY/Privacy_Policy_en_US.txt" },
                 if pt {
-                    "PRIVACY_POLICY/Privacy_Policy_pt_BR.txt"
+                    "Política de Privacidade 100% Local-First e Offline (zero telemetria)."
                 } else {
-                    "PRIVACY_POLICY/Privacy_Policy_en_US.txt"
-                },
-                if pt {
-                    include_str!("../../assets/PRIVACY_POLICY/Privacy_Policy_pt_BR.txt")
-                } else {
-                    include_str!("../../assets/PRIVACY_POLICY/Privacy_Policy_en_US.txt")
+                    "100% Local-First Offline Privacy Policy (zero telemetry)."
                 },
             ),
             7 => Self::load_asset_text(
+                if pt { "NOTICES/NOTICE_pt_BR.txt" } else { "NOTICES/NOTICE_en_US.txt" },
                 if pt {
-                    "NOTICES/NOTICE_pt_BR.txt"
+                    "Componentes de terceiros em Cargo.toml (licenças permissivas compatíveis e SQLite em Domínio Público)."
                 } else {
-                    "NOTICES/NOTICE_en_US.txt"
-                },
-                if pt {
-                    include_str!("../../assets/NOTICES/NOTICE_pt_BR.txt")
-                } else {
-                    include_str!("../../assets/NOTICES/NOTICE_en_US.txt")
+                    "Third-party components declared in Cargo.toml (permissive licenses and Public-Domain SQLite)."
                 },
             ),
             _ => {
@@ -364,9 +325,9 @@ impl AboutDialog {
                         );
                         ui.label(
                             egui::RichText::new(if pt {
-                                "Autor: Fernando Nillsson Cidade | Duplo Licenciamento: GNU AGPLv3 (GitHub) & EULA Comercial (Microsoft Store)"
+                                "Autor: Fernando Nillsson Cidade | Código: GNU AGPLv3 (GitHub) • App Gratuito: EULA Oficial (Microsoft Store)"
                             } else {
-                                "Author: Fernando Nillsson Cidade | Dual-Licensed: GNU AGPLv3 (GitHub) & Commercial EULA (Microsoft Store)"
+                                "Author: Fernando Nillsson Cidade | Source: GNU AGPLv3 (GitHub) • Free App: Official EULA (Microsoft Store)"
                             })
                             .size(11.8)
                             .color(text_sec),
@@ -424,7 +385,7 @@ impl AboutDialog {
                 if ui
                     .selectable_label(
                         self.selected_history_sub == 1,
-                        if pt { "🚀 Notas de Lançamento (2026.11.22.0)" } else { "🚀 Release Notes (2026.11.22.0)" },
+                        if pt { "🚀 Notas de Lançamento (2026.12.1.0)" } else { "🚀 Release Notes (2026.12.1.0)" },
                     )
                     .clicked()
                 {

@@ -1264,7 +1264,7 @@ dependencies = [
 
 [[package]]
 name = "geoestabil_rs"
-version = "2026.11.22"
+version = "2026.12.1"
 dependencies = [
  "chrono",
  "eframe",

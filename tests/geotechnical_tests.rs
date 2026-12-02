@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use geoestabil_rs::core::project::{ActiveProjectMode, GeoProject};
 use geoestabil_rs::core::types::*;
 use geoestabil_rs::data::database::GeoDatabase;
@@ -15,7 +18,7 @@ use geoestabil_rs::ui::app::GeoEstabilApp;
 use geoestabil_rs::ui::canvas_2d::CanvasState;
 use geoestabil_rs::locale::translations::Localizer;
 use geoestabil_rs::ui::dialogs::{
-    AboutDialog, ManualDialog, SettingsDialog, SoilCatalogDialog,
+    AboutDialog, DisclaimerDialog, ManualDialog, SettingsDialog, SoilCatalogDialog,
 };
 
 #[test]
@@ -154,6 +157,7 @@ fn test_tabs_2_and_3_dynamic_canvas_layout_and_resize() {
         manual_dialog: ManualDialog::default(),
         soil_catalog_dialog: SoilCatalogDialog::default(),
         settings_dialog: SettingsDialog::default(),
+        disclaimer_dialog: DisclaimerDialog::default(),
     };
 
     let ctx = egui::Context::default();

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use eframe::App;
 use egui::{CentralPanel, CornerRadius, Frame, Margin, Panel, RichText, Stroke, Ui};
 
@@ -10,12 +13,14 @@ use crate::ui::canvas_2d::CanvasState;
 use crate::ui::dialogs::modeless::{
     ctx_zorder_raise, ctx_zorder_snapshot, ROOT_WINDOW_ID,
 };
-use crate::ui::dialogs::{AboutDialog, ManualDialog, SettingsDialog, SoilCatalogDialog};
+use crate::ui::dialogs::{
+    AboutDialog, DisclaimerDialog, ManualDialog, SettingsDialog, SoilCatalogDialog,
+};
 use crate::ui::menu_bar::MenuBar;
 use crate::ui::tabs::*;
 use crate::ui::theme::GeoEstabilTheme;
 use crate::ui::toolbar::ToolBar;
-use crate::utils::paths::{get_database_path, save_language_code};
+use crate::utils::paths::{get_database_path, has_accepted_disclaimer, save_language_code};
 use std::path::Path;
 
 pub struct GeoEstabilApp {
@@ -31,6 +36,7 @@ pub struct GeoEstabilApp {
     pub manual_dialog: ManualDialog,
     pub soil_catalog_dialog: SoilCatalogDialog,
     pub settings_dialog: SettingsDialog,
+    pub disclaimer_dialog: DisclaimerDialog,
 }
 
 impl Default for GeoEstabilApp {
@@ -78,6 +84,7 @@ impl GeoEstabilApp {
             manual_dialog: ManualDialog::default(),
             soil_catalog_dialog: SoilCatalogDialog::default(),
             settings_dialog: SettingsDialog::default(),
+            disclaimer_dialog: DisclaimerDialog::for_startup(!has_accepted_disclaimer()),
         }
     }
 }
@@ -274,6 +281,16 @@ impl GeoEstabilApp {
                         .strong(),
                 );
                 ui.separator();
+                ui.label(
+                    RichText::new(if self.localizer.is_pt() {
+                        "⚠ Estudo auxiliar — Conferir resultados"
+                    } else {
+                        "⚠ Auxiliary study — Verify outputs"
+                    })
+                    .size(11.2)
+                    .color(GeoEstabilTheme::warning_amber(dark)),
+                );
+                ui.separator();
                 ui.label(RichText::new(self.localizer.t("status.windows")).size(11.2));
                 let zorder = ctx_zorder_snapshot(&ctx);
                 let top_id = zorder.top().unwrap_or(ROOT_WINDOW_ID);
@@ -380,6 +397,8 @@ impl GeoEstabilApp {
             .show(&ctx, &mut self.project, &self.localizer, dark);
         self.settings_dialog
             .show(&ctx, &mut self.dark_mode, &mut self.localizer);
+        self.disclaimer_dialog
+            .show(&ctx, &self.localizer, self.dark_mode);
 
         if self.localizer.language != lang_before_dialogs {
             self.project

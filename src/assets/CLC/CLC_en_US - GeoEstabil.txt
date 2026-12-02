@@ -1,64 +1,49 @@
-COMMERCIAL LICENSING AND MICROSOFT STORE DISTRIBUTION TERMS — GEOESTABIL
-Version 2026.11.22.0, November 22, 2026
+LIABILITY LIMITATION CLAUSES AND LICENSING CLARIFICATION (CLC) — GEOESTABIL
+Version 2026.12.1.0, December 1, 2026
 Author and Copyright Holder: Fernando Nillsson Cidade (Independent Developer, Natural Person)
 Official Support Channel: linceu_lighthouse@outlook.com
-Official Commercial Distribution Channel: Microsoft Store
+Official Free Channel: Microsoft Store (Store ID: 9P9BDZ9RHRC7)
 
 ================================================================================
-1. OWNERSHIP AND NATURE OF DEVELOPMENT
+1. OWNERSHIP, FREE ACCESS & HYBRID LICENSING ARCHITECTURE
 ================================================================================
 
-1.1. The GeoEstabil software (executables geoestabil.exe and geoestabil-cli.exe, plus its original documentation) is an intellectual work exclusively owned by Fernando Nillsson Cidade, an individual and independent developer, protected by Brazilian Software Law (Federal Law No. 9,609/1998) and Copyright Law (Law No. 9,610/1998).
+1.1. The GeoEstabil™ software (geoestabil.exe and geoestabil-cli.exe) publishes its public source code on GitHub under GNU AGPLv3 and is likewise distributed as an official pre-compiled package 100% free of charge on the Microsoft Store with zero license fees or payments to the author.
 
-1.2. The developer acts solely as an individual, not constituting a financial institution or commercial corporate entity. There is no direct billing of late interest, penalties, or direct invoicing through parallel banking instruments (such as PIX or payment slips issued by the author).
-
-================================================================================
-2. COMMERCIAL DISTRIBUTION VIA MICROSOFT STORE
-================================================================================
-
-2.1. Official commercialization of the compiled version (executable binary) of GeoEstabil is carried out primarily through the Microsoft Store digital platform.
-
-2.2. Payment processing, billing, refunds, currency conversions, and management of installation rights across multiple Windows devices linked to the user's account are directly operated by Microsoft Corporation infrastructure under Microsoft Store terms and the Microsoft Privacy Statement (https://www.microsoft.com/pt-br/privacy/privacystatement).
-
-2.3. Commercial acquisition through the Microsoft Store grants the purchaser the right to use the application in compliance with the commercial EULA, including automatic store updates when published by the author and exemption from GNU AGPLv3 copyleft obligations for internal use.
+1.2. Official Microsoft Store distribution is governed by the Microsoft Store Standard Application License Terms (SALT), the Official EULA, and this CLC notice. Third parties may not demand payments on the author's behalf or mislead end users regarding free availability or official package provenance.
 
 ================================================================================
-3. COEXISTENCE WITH THE OPEN SOURCE EDITION (GNU AGPLv3)
+2. COEXISTENCE WITH GNU AGPLv3 & RESERVED DOCUMENTATION RIGHTS
 ================================================================================
 
-3.1. Commercial distribution on the Microsoft Store coexists with public availability of the source code in the GitHub repository under the GNU Affero General Public License v3 (GNU AGPLv3).
+2.1. SOURCE CODE FREEDOM UNDER GNU AGPLv3: Developers who fork the repository retain full legal freedom to study, modify, build, redistribute, and commercially offer derivative compiled source works under all reciprocal terms of GNU AGPLv3 (including corresponding source and Section 13 network copyleft).
 
-3.2. Users and developers who do not wish to purchase the commercial version on the Microsoft Store retain full legal rights to obtain the source code, audit it, compile their own versions, modify them, and use them free of charge, maintaining strict compliance with the sharing, attribution, and reciprocity clauses of GNU AGPLv3, as well as trademark reservation for "GeoEstabil" (Section 7(e)).
-
-================================================================================
-4. SCOPE AND LIMITATIONS OF TECHNICAL SUPPORT
-================================================================================
-
-4.1. Because this is a personal, independent project maintained individually by the developer, all customer care and technical support for Microsoft Store purchasers and community users is provided exclusively via official email: linceu_lighthouse@outlook.com.
-
-4.2. EXPRESS SERVICE LIMITATIONS:
-- NO telephone, live chat, or video support is provided;
-- NO remote access to user computers or servers is provided;
-- NO custom engineering consulting or project/ART review is provided;
-- NO commitment to any commercial SLA (Service Level Agreement), fixed response time, or obligation of urgent/immediate assistance applies;
-- Email support is provided strictly on a reasonable best-effort basis, solely according to the maintainer's availability.
+2.2. RESERVED DOCS & BRAND ASSETS: Original documentation (`README.md`, `MANUAL.md`, `docs/`), icons (`src/assets/icons/`), word marks, and institutional texts (`src/assets/`) remain copyright-reserved to the original author. Forks must create their own documentation, EULA, Privacy Policy, and visual branding.
 
 ================================================================================
-5. PERSONAL DATA PROTECTION AND PRIVACY (LGPD - LAW NO. 13,709/2018)
+3. EMAIL-ONLY SUPPORT SCOPE & MICROSOFT NON-INVOLVEMENT
 ================================================================================
 
-5.1. GeoEstabil was designed under the Local-First privacy concept with 100% offline operation. The author does not collect, store on remote servers, or process personal, telemetric, or billing data; the local geoestabil.db database stays exclusively on the user's device.
+3.1. Microsoft Corporation provides zero end-user technical support for this software and accepts no liability for this document, the EULA, or local privacy notices.
 
-5.2. Registration and financial data collected during purchase on the Microsoft Store are the exclusive responsibility of Microsoft Corporation, subject to the Privacy Statement of that platform (https://www.microsoft.com/pt-br/privacy/privacystatement).
+3.2. DEVELOPER SUPPORT BOUNDARIES:
+- Support is provided EXCLUSIVELY via email (`linceu_lighthouse@outlook.com`) strictly on a best-effort basis according to author availability, without obligation of urgent/immediate attention or SLA;
+- NO phone support, remote access, private engineering consulting, or design/ART review is provided.
 
 ================================================================================
-6. AUXILIARY STUDY PURPOSE, MISUSE EXEMPTION AND LIMITATION OF LIABILITY
+4. LOCAL PRIVACY (LGPD / GDPR) & USER DATA
 ================================================================================
 
-6.1. GeoEstabil is an auxiliary computational tool intended exclusively for academic study, educational research, and preliminary simulation. By its nature, it may contain coding errors, algorithmic limitations, or simplifications, and MUST NOT be used as definitive or certified software for real-world decisions in production, civil works, forensic reports, or construction designs. All outputs require full manual checking and validation in established market software, alongside geotechnical tests and review by a legally licensed engineer (ART/RRT).
+4.1. GeoEstabil executes 100% offline (`100% Local-First`): calculations, the local database (`geoestabil.db`), and `.geoestabil` files remain under the user's exclusive control on their own PC. Voluntary support emails are processed solely to reply to your inquiry (legal basis under Brazilian LGPD Art. 7 and GDPR Art. 6).
 
-6.2. ABNT technical standards cited strictly as methodological references belong solely to ABNT; this software has no affiliation with or endorsement from ABNT.
+4.2. Microsoft account operations and platform diagnostics are processed independently by Microsoft Corporation pursuant to the Microsoft Privacy Statement (https://www.microsoft.com/en-us/privacy/privacystatement).
 
-6.3. Under the Brazilian Civil Code and Sections 15 and 16 of GNU AGPLv3, the software is provided "as is" and "with all faults". Any definitive reliance in production or without independent external verification constitutes improper out-of-scope use at the user's sole risk and fault, wholly exempting the developer from liability for direct, indirect, structural, or geotechnical damages, incompatibilities, hardware failures, loss of profits, loss of business, file corruption, or any other losses arising out of use beyond this academic study scope.
+================================================================================
+5. ENGINEERING DISCLAIMERS & LIMITATION OF LIABILITY
+================================================================================
 
-6.4. The liability of the developer toward the commercial purchaser, in the event of any definitive judicial ruling not excluded by law, shall be strictly limited to the amount paid for the acquisition of the license on the Microsoft Store.
+5.1. The application is intended primarily for academic study, computational experiments, preliminary tests, and result comparisons; it DOES NOT replace licensed engineers (ART/RRT under Brazilian Laws No. 5,194/1966, No. 6,496/1977, and No. 12,378/2010), is not an infallible or validated engineering tool, and MUST NEVER be used as the sole calculation or validation tool in production or works intended for execution.
+
+5.2. Due to ongoing development, the software may contain coding defects, mathematical inconsistencies, modeling simplifications, and numerical instabilities. All outputs require independent manual checks, validation in established market software, and geotechnical field testing per ABNT NBR 11682, NBR 6122, NBR 6118, and NBR 6484 (standards belonging solely to ABNT, with zero endorsement).
+
+5.3. Pursuant to Brazilian Civil Code Art. 392, Law No. 9,609/1998, GNU AGPLv3 Sections 15–16, UCC § 2-316, and without prejudice to non-waivable statutory rights under Brazil's Consumer Defense Code (Law No. 8,078/1990) or mandatory public-policy protections (including death or personal injury caused by negligence, fraud, or willful misconduct under EU/international law), this free tool is supplied "as-is" without warranties, placing full responsibility for independent output verification on the user.

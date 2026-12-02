@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #![windows_subsystem = "windows"]
 
 mod app;
@@ -35,16 +38,6 @@ fn carregar_icone_app(base_dir: &Path) -> Option<egui::IconData> {
         }
     }
 
-    let embedded = include_bytes!("../../src/assets/icons/geoestabil_150-150.png");
-    if let Ok(img) = image::load_from_memory(embedded) {
-        let rgba = img.to_rgba8();
-        let (w, h) = rgba.dimensions();
-        return Some(egui::IconData {
-            rgba: rgba.into_raw(),
-            width: w,
-            height: h,
-        });
-    }
     None
 }
 

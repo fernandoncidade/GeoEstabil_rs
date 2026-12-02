@@ -2,7 +2,7 @@
 
 **Ferramenta desktop desenvolvida em Rust (Edição 2024 / Cargo 1.100.0) para estudo acadêmico, ensino e análise computacional de estabilidade de encostas e taludes (Métodos de Fatias com paralelismo via Rayon), empuxos de terra (Rankine e Coulomb), verificação de fundações e dimensionamento didático em concreto armado de muros de contenção com base nas formulações de referência das normas ABNT NBR 11682:2009, NBR 6122:2022 e NBR 6118:2023. Conta com interface gráfica imediata (`egui`/`eframe`) e utilitário de linha de comando (`geoestabil-cli.exe`).**
 
-[![Latest Release](https://img.shields.io/badge/Release-v2026.11.22.0-blue.svg)](docs/release-v2026.11.22.0.md)
+[![Latest Release](https://img.shields.io/badge/Release-v2026.12.1.0-blue.svg)](docs/release-v2026.12.1.0.md)
 [![Rust 2024](https://img.shields.io/badge/Rust-2024%20Edition%20%7C%20Cargo%201.100.0-DEA584?logo=rust)](Cargo.toml)
 [![egui 0.37](https://img.shields.io/badge/egui-0.37-5C7CFA?logo=rust)](Cargo.toml)
 [![Rayon Parallel](https://img.shields.io/badge/Parallel-Rayon_CPU-orange.svg)](Cargo.toml)
@@ -10,7 +10,7 @@
 [![Platform Windows](https://img.shields.io/badge/Platform-Windows_11_%2F_10-0078D4?logo=windows)](https://apps.microsoft.com/detail/9P9BDZ9RHRC7)
 [![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Download-0078D4?logo=microsoft)](https://apps.microsoft.com/detail/9P9BDZ9RHRC7)
 [![License AGPLv3](https://img.shields.io/badge/License-GNU_AGPLv3-blue.svg)](LICENSE)
-[![Dual License](https://img.shields.io/badge/License-Commercial%20Store%20EULA-purple.svg)](docs/licensing.md)
+[![Hybrid License](https://img.shields.io/badge/Microsoft_Store-Free_EULA_%2B_CLC-purple.svg)](docs/licensing.md)
 [![100% Offline](https://img.shields.io/badge/Security-100%25_Offline-success.svg)](docs/security-model.md)
 
 <p align="center">
@@ -19,7 +19,7 @@
   <a href="docs/compliance.md">📋 Referências Técnicas</a> •
   <a href="docs/security-model.md">🛡️ Privacidade & Segurança</a> •
   <a href="docs/cli-reference.md">💻 CLI</a> •
-  <a href="docs/licensing.md">⚖️ Duplo Licenciamento</a> •
+  <a href="docs/licensing.md">⚖️ Licenciamento</a> •
   <a href="https://apps.microsoft.com/detail/9P9BDZ9RHRC7">🪟 Microsoft Store</a><br>
   <b>Selecione o idioma / Select language:</b><br>
   <a href="#ptbr">🇧🇷 Português (BR)</a> •
@@ -30,7 +30,7 @@
 
 ## <a id="ptbr"></a>🇧🇷 Português (BR)
 
-> **Observação:** Este repositório refere-se à versão **`2026.11.22.0`** do **GeoEstabil** (implementação nativa em **Rust**), disponibilizada sob modelo simples de **Duplo Licenciamento** (**GNU AGPLv3** para o código-fonte público no GitHub e **EULA Comercial + CLC** para os binários oficiais distribuídos na Microsoft Store, com execução 100% local e offline). Apoie o projeto e instale a versão oficial assinada digitalmente através do link: [Instalar via Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7).
+> **Observação:** Este repositório refere-se à versão **`2026.12.1.0`** do **GeoEstabil** (implementação nativa em **Rust**), estruturada em **arquitetura híbrida** (**GNU AGPLv3** para o código-fonte público no GitHub, direitos reservados sobre documentação/marcas originais e **EULA Oficial + CLC** para a edição oficial **100% gratuita** na Microsoft Store, com execução offline). Instale pela página oficial: [Microsoft Store (Gratuito)](https://apps.microsoft.com/detail/9P9BDZ9RHRC7).
 
 <details>
 <summary><b>Clique para expandir / recolher o README em português</b></summary><br>
@@ -40,9 +40,9 @@
 ### ⚖️ Manifesto e Autorização Legal do Titular dos Direitos Autorais
 
 > **Declaração Expressa de Fernando Nillsson Cidade:**  
-> Eu, **Fernando Nillsson Cidade**, na qualidade de único autor, criador original e titular exclusivo dos direitos autorais do projeto **GeoEstabil**, **autorizo o uso, estudo, cópia, modificação, compilação e distribuição do código-fonte público deste repositório** nos exatos termos da licença **[LICENSE](LICENSE)** (**GNU Affero General Public License v3 — GNU AGPLv3**, identificador SPDX `AGPL-3.0-only`), ressalvada a proteção nominal de nome e marca sob a Seção 7(e) (`"GeoEstabil"`).  
-> Qualquer versão modificada ou trabalho derivado do código-fonte público deve manter os créditos da autoria original e disponibilizar o código-fonte correspondente sob a mesma licença **GNU AGPLv3**.  
-> As compilações comerciais distribuídas oficialmente através da Microsoft Store são regidas pelos respectivos **EULA Comercial** (`src/assets/EULA/`) e **Condições de Licença Comercial — CLC** (`src/assets/CLC/`), dispensando o adquirente comercial das obrigações de abertura de código da GNU AGPLv3 aplicáveis exclusivamente ao código aberto.  
+> Eu, **Fernando Nillsson Cidade**, na qualidade de único autor, criador original e titular exclusivo dos direitos autorais do projeto **GeoEstabil™**, **autorizo o uso, estudo, cópia, modificação, compilação e distribuição do código-fonte público deste repositório** nos exatos termos da licença **[LICENSE](LICENSE)** (**GNU Affero General Public License v3 — GNU AGPLv3**, identificador SPDX `AGPL-3.0-only`), preservados a autoria e o uso nominal/identidade visual sob as Seções 7(c) e 7(e).  
+> Qualquer versão modificada ou trabalho derivado do código-fonte público deve manter os créditos da autoria original, elaborar documentação/identidade própria no lugar de `src/assets/`/`docs/` reservados e disponibilizar o código-fonte correspondente sob **GNU AGPLv3**.  
+> O pacote oficial gratuito distribuído na Microsoft Store é regido pelos Termos Padrão da Loja (**SALT**), pelo **[EULA Oficial](src/assets/EULA/EULA_pt_BR%20-%20GeoEstabil.txt)** e pelas **[Cláusulas de Limitação de Responsabilidade — CLC](src/assets/CLC/CLC_pt_BR%20-%20GeoEstabil.txt)**, sem suporte nem responsabilidade da Microsoft Corporation.  
 > **Canal de Suporte e Aviso Legal:** O suporte eventual relacionado a este projeto é prestado **exclusivamente via e-mail (`linceu_lighthouse@outlook.com`)**, **conforme a disponibilidade do autor e sem obrigação de urgência ou SLA**. O software é ferramenta auxiliar de estudo acadêmico fornecida **"no estado em que se encontra" ("AS IS")**, sem garantias e com total isenção do autor quanto a uso indevido ou aplicação definitiva em produção. Consulte [`docs/licensing.md`](docs/licensing.md).
 
 ---
@@ -50,10 +50,10 @@
 ### 📌 Ficha Técnica do Projeto
 
 - **Nome Oficial:** GeoEstabil
-- **Versão:** `2026.11.22.0` (Data: 22 de novembro de 2026)
+- **Versão:** `2026.12.1.0` (Data: 1 de dezembro de 2026)
 - **Autor e Mantenedor:** Fernando Nillsson Cidade
 - **E-mail Oficial de Suporte (exclusivamente por disponibilidade, sem urgência):** `linceu_lighthouse@outlook.com`
-- **Repositório Oficial:** `https://github.com/fernandoncidade`
+- **Repositório Oficial:** `https://github.com/fernandoncidade/GeoEstabil_rs`
 - **Download Oficial (Microsoft Store):** [Instalar via Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7) (`https://apps.microsoft.com/detail/9P9BDZ9RHRC7`)
 - **Normas Técnicas Brasileiras Referenciadas:** ABNT NBR 11682:2009 (*Estabilidade de encostas*), ABNT NBR 6122:2022 (*Projeto e execução de fundações*) e ABNT NBR 6118:2023 (*Projeto de estruturas de concreto*)
 - **Normas Correlatas Referenciadas:** ABNT NBR 6484:2020 (SPT), NBR 6502:2022 (Solos e Rochas), NBR 6120:2019 (Ações), NBR 7480:2022 (Aço CA-50), NBR 13133:2021 (Topografia)
@@ -162,9 +162,9 @@ O **GeoEstabil** é uma ferramenta computacional auxiliar destinada **exclusivam
 ### ⚖️ Licenciamento, Suporte e Comunidade
 
 - **Código-Fonte (GitHub):** Disponibilizado sob **GNU Affero General Public License v3 (GNU AGPLv3)**, permitindo livre uso, estudo, modificação e compartilhamento sob a mesma licença;
-- **Edição Comercial (Microsoft Store):** Licenciada sob o **Contrato de Licença de Usuário Final (EULA)** (`src/assets/EULA/`) e **Condições de Licença Comercial (CLC)** (`src/assets/CLC/`) — download oficial em [Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7);
+- **Edição Oficial Gratuita (Microsoft Store):** Distribuída gratuitamente sob o **[EULA Oficial](src/assets/EULA/EULA_pt_BR%20-%20GeoEstabil.txt)**, **[CLC](src/assets/CLC/CLC_pt_BR%20-%20GeoEstabil.txt)** e SALT — download oficial gratuito na [Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7);
 - **Canal de Suporte e Limites:** Todo contato ou pedido de suporte é atendido **exclusivamente por e-mail (`linceu_lighthouse@outlook.com`)**, **conforme a disponibilidade do autor e sem obrigação de urgência, prazo de resposta ou SLA** (sem suporte telefônico, acesso remoto ou consultoria de engenharia);
-- **Direitos Legais:** Na aquisição pela loja oficial, preservam-se os eventuais direitos legais irrenunciáveis aplicáveis (como arrependimento junto à plataforma nos termos da loja). Projeto pessoal e educacional mantido em ritmo próprio de desenvolvimento — veja [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Direitos Estatutários e Contribuições:** Permanecem preservados eventuais direitos irrenunciáveis do CDC, LGPD (`docs/privacy-policy.md`) e legislação aplicável; PRs seguem [`docs/CLA.md`](docs/CLA.md) + DCO ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
 </details>
 
@@ -172,7 +172,7 @@ O **GeoEstabil** é uma ferramenta computacional auxiliar destinada **exclusivam
 
 ## <a id="enus"></a>🇺🇸 English (US)
 
-> **Note:** This repository corresponds to release **`2026.11.22.0`** of **GeoEstabil** (native **Rust** implementation), made available under a simple **Dual-Licensing** framework (**GNU AGPLv3** for public source code on GitHub and **Commercial EULA + CLC** for official commercial binaries distributed on the Microsoft Store, with 100% local and offline execution). Support the project and get the officially signed release via: [Install via Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7).
+> **Note:** This repository corresponds to release **`2026.12.1.0`** of **GeoEstabil** (native **Rust** implementation), organized under a **hybrid licensing architecture** (**GNU AGPLv3** for public source code on GitHub, reserved copyright over original docs/branding, and our **Official EULA + CLC** for the **100% free** Microsoft Store edition with offline execution). Install officially at [Microsoft Store (Free)](https://apps.microsoft.com/detail/9P9BDZ9RHRC7).
 
 <details>
 <summary><b>Click to expand / collapse the README in English</b></summary><br>
@@ -182,9 +182,9 @@ O **GeoEstabil** é uma ferramenta computacional auxiliar destinada **exclusivam
 ### ⚖️ Copyright Holder Manifesto & Legal Authorization
 
 > **Express Statement by Fernando Nillsson Cidade:**  
-> I, **Fernando Nillsson Cidade**, as the sole author, original creator, and exclusive copyright holder of the **GeoEstabil** project, **authorize the use, study, copying, modification, compilation, and distribution of the public source code in this repository** strictly under the terms of the **[LICENSE](LICENSE)** file (**GNU Affero General Public License v3 — GNU AGPLv3**, SPDX identifier `AGPL-3.0-only`), reserving name and trademark protection under Section 7(e) (`"GeoEstabil"`).  
-> Any modified version or derivative work of the public source code must retain original authorship attribution and release its corresponding source code under the same **GNU AGPLv3** license.  
-> Official commercial builds distributed through the Microsoft Store are governed by the respective **Commercial EULA** (`src/assets/EULA/`) and **Commercial License Conditions — CLC** (`src/assets/CLC/`), exempting commercial buyers from GNU AGPLv3 source-disclosure duties applicable solely to the open-source codebase.  
+> I, **Fernando Nillsson Cidade**, as the sole author, original creator, and exclusive copyright holder of **GeoEstabil™**, **authorize the use, study, copying, modification, compilation, and distribution of the public source code in this repository** strictly under **[LICENSE](LICENSE)** (**GNU Affero General Public License v3 — GNU AGPLv3**, SPDX `AGPL-3.0-only`), preserving original attribution and Section 7(c)/(e) name/branding restrictions.  
+> Any modified version or derivative work of the public source code must retain original authorship attribution, supply its own docs/branding instead of reserved `src/assets/`/`docs/`, and release derivative source code under **GNU AGPLv3**.  
+> The free official binary distributed on the Microsoft Store is governed by the Store Standard Application License Terms (**SALT**), our **[Official EULA](src/assets/EULA/EULA_en_US%20-%20GeoEstabil.txt)**, and **[Liability Limitation Clauses — CLC](src/assets/CLC/CLC_en_US%20-%20GeoEstabil.txt)**, with zero Microsoft Corporation support or liability.  
 > **Support Channel & Legal Disclaimer:** Any user support for this project is provided **exclusively via email (`linceu_lighthouse@outlook.com`)**, **according to the author's availability and with no obligation of urgency or SLA**. The software is an auxiliary academic study tool provided **"AS IS"** without warranties, and the author is wholly exempt from liability for improper use or definitive production deployment. See [`docs/licensing.md`](docs/licensing.md).
 
 ---
@@ -192,10 +192,10 @@ O **GeoEstabil** é uma ferramenta computacional auxiliar destinada **exclusivam
 ### 📌 Project Fact Sheet
 
 - **Official Name:** GeoEstabil
-- **Version:** `2026.11.22.0` (Date: November 22, 2026)
+- **Version:** `2026.12.1.0` (Date: December 1, 2026)
 - **Author & Maintainer:** Fernando Nillsson Cidade
 - **Official Support Email (strictly by availability, no urgency):** `linceu_lighthouse@outlook.com`
-- **Official Repository:** `https://github.com/fernandoncidade`
+- **Official Repository:** `https://github.com/fernandoncidade/GeoEstabil_rs`
 - **Official Download (Microsoft Store):** [Install via Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7) (`https://apps.microsoft.com/detail/9P9BDZ9RHRC7`)
 - **Referenced Brazilian Technical Standards:** ABNT NBR 11682:2009 (*Slope stability*), ABNT NBR 6122:2022 (*Design and execution of foundations*), and ABNT NBR 6118:2023 (*Design of concrete structures*)
 - **Correlated Referenced Standards:** ABNT NBR 6484:2020 (SPT), NBR 6502:2022 (Rocks and Soils), NBR 6120:2019 (Actions), NBR 7480:2022 (Rebar Steel), NBR 13133:2021 (Surveying)
@@ -304,8 +304,8 @@ cargo build --release --bin geoestabil --bin geoestabil-cli
 ### ⚖️ Licensing, Support & Community
 
 - **Source Code (GitHub):** Licensed under **GNU Affero General Public License v3 (GNU AGPLv3)**, allowing free use, study, modification, and sharing under the same license;
-- **Commercial Edition (Microsoft Store):** Licensed under the **End User License Agreement (EULA)** (`src/assets/EULA/`) and **Commercial License Conditions (CLC)** (`src/assets/CLC/`) — official download on the [Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7);
+- **Free Official Edition (Microsoft Store):** Distributed free of charge under our **[Official EULA](src/assets/EULA/EULA_en_US%20-%20GeoEstabil.txt)**, **[CLC](src/assets/CLC/CLC_en_US%20-%20GeoEstabil.txt)**, and SALT — free download on the [Microsoft Store](https://apps.microsoft.com/detail/9P9BDZ9RHRC7);
 - **Support Channel & Limits:** All inquiries or support requests are handled **exclusively via email (`linceu_lighthouse@outlook.com`)**, **according to the author's availability and with no obligation of urgency, response timeline, or SLA** (no phone support, remote access, or engineering consulting);
-- **Statutory Rights:** Store purchases preserve applicable non-waivable consumer rights (such as platform withdrawal windows under store policies). Personal educational project maintained at the author's own pace — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Statutory Rights & Governance:** Non-waivable consumer/privacy protections (`docs/privacy-policy.md`, EU/UK/BR/US statutory floors) remain intact; Pull Requests follow [`docs/CLA.md`](docs/CLA.md#enus) + DCO ([`CONTRIBUTING.md`](CONTRIBUTING.md#enus)).
 
 </details>

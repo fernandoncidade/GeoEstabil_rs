@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use geoestabil_rs::core::project::{ActiveProjectMode, GeoProject};
 use geoestabil_rs::engine::slope::grid_search::run_slope_stability_analysis;
 use geoestabil_rs::locale::translations::{Language, Localizer};
@@ -9,7 +12,9 @@ use geoestabil_rs::ui::dialogs::modeless::{
     compute_child_window_rect, ctx_zorder_raise, ctx_zorder_snapshot, WindowZOrderManager,
     ROOT_WINDOW_ID,
 };
-use geoestabil_rs::ui::dialogs::{AboutDialog, ManualDialog, SettingsDialog, SoilCatalogDialog};
+use geoestabil_rs::ui::dialogs::{
+    AboutDialog, DisclaimerDialog, ManualDialog, SettingsDialog, SoilCatalogDialog,
+};
 use geoestabil_rs::utils::export_dxf_svg::VectorExporter;
 use geoestabil_rs::utils::paths::{
     load_language_code_from_file, resolve_startup_project_path, resolver_caminho_asset_em_bases,
@@ -34,6 +39,7 @@ fn make_lightweight_app() -> GeoEstabilApp {
         manual_dialog: ManualDialog::default(),
         soil_catalog_dialog: SoilCatalogDialog::default(),
         settings_dialog: SettingsDialog::default(),
+        disclaimer_dialog: DisclaimerDialog::default(),
     }
 }
 
@@ -786,4 +792,16 @@ fn test_inno_setup_os_integration_invariants() {
             required
         );
     }
+
+    assert!(
+        content
+            .lines()
+            .any(|l| l.trim() == "UninstallDisplayName={#MyAppName}"),
+        "UninstallDisplayName in GeoEstabil.iss must be strictly `{}` without version suffix",
+        "{#MyAppName}"
+    );
+    assert!(
+        !content.contains("UninstallDisplayName={#MyAppName} v"),
+        "UninstallDisplayName in GeoEstabil.iss must not include version suffix"
+    );
 }

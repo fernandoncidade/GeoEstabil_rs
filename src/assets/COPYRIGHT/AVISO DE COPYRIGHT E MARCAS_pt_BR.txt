@@ -1,0 +1,20 @@
+AVISO DE COPYRIGHT E PROTEÇÃO DE MARCAS — GEOESTABIL
+====================================================
+
+Versão 2026.12.1.0 (Cargo: 2026.12.1) | Data: 1 de dezembro de 2026
+Copyright (C) 2025-2026 Fernando Nillsson Cidade. Todos os direitos reservados.
+
+1. PROPRIEDADE INTELECTUAL DO CÓDIGO-FONTE (GNU AGPLv3)
+O software GeoEstabil™ (executáveis geoestabil.exe e geoestabil-cli.exe) tem seu código-fonte público disponibilizado no GitHub (https://github.com/fernandoncidade/GeoEstabil_rs) sob a licença GNU Affero General Public License v3.0 (AGPL-3.0-only). Terceiros são livres para consultar, modificar, compilar, distribuir e comercializar versões modificadas do código-fonte sob os termos estritos de reciprocidade copyleft e preservação de créditos da GNU AGPLv3.
+
+2. DIREITOS RESERVADOS SOBRE DOCUMENTAÇÃO, IDENTIDADE VISUAL E TEXTOS INSTITUCIONAIS
+Embora o código-fonte esteja sob GNU AGPLv3, permanecem integralmente reservados ao titular original Fernando Nillsson Cidade (Lei nº 9.610/1998 e Convenção de Berna) todos os direitos autorais sobre os manuais originais (MANUAL.md, README.md, docs/), ícones/logotipos (src/assets/icons/), capturas de tela (images/) e textos institucionais e jurídicos (ABOUT, CLC, COPYRIGHT, EULA, NOTICES, PRIVACY_POLICY, RELEASE). Forks ou redistribuições derivadas de terceiros devem criar sua própria documentação, identidade visual, EULA e Política de Privacidade independentes.
+
+3. USO RESTRITO DE NOME E MARCA NÃO REGISTRADA (AGPLv3 SEÇÕES 7c E 7e)
+O nome "GeoEstabil™" e a identificação do autor constituem sinais distintivos de titularidade exclusiva de Fernando Nillsson Cidade (marcas não registradas em uso — sem alegação de registro formal). É vedado utilizar a marca nominal, o logotipo oficial ou os materiais institucionais para sugerir endosso oficial a derivações de terceiros ou confundir usuários finais.
+
+4. COMPONENTES DE TERCEIROS E NORMAS TÉCNICAS (ABNT)
+Bibliotecas Rust e componentes embutidos pertencem aos respectivos titulares sob licenças permissivas ou Domínio Público (detalhes em NOTICES e src/assets/LICENSES/). As normas ABNT NBR 11682, NBR 6122, NBR 6118, NBR 6484 e correlatas pertencem exclusivamente à ABNT (https://www.abnt.org.br); o software não tem vínculo nem certificação da ABNT e não distribui textos normativos protegidos.
+
+5. ESCOPO DE ESTUDO ACADÊMICO, SUPORTE E ISENÇÃO (AS IS)
+Ferramenta auxiliar gratuita para estudo acadêmico e experimentação; pode conter erros e NÃO substitui conferência manual completa, ferramentas consolidadas de mercado, ensaios de campo (NBR 6484) ou profissional habilitado (ART/RRT) — uso em produção ocorre por conta e risco exclusivos do usuário. Suporte apenas por e-mail (linceu_lighthouse@outlook.com), conforme disponibilidade do autor e sem obrigação de urgência.

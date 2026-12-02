@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use eframe::egui;
 use eframe::egui::epaint::Shape;
 use geoestabil_rs::core::presets::get_preset_cases;
@@ -9,7 +12,7 @@ use geoestabil_rs::reports::memorial_generator::MemorialGenerator;
 use geoestabil_rs::ui::app::GeoEstabilApp;
 use geoestabil_rs::ui::canvas_2d::CanvasState;
 use geoestabil_rs::ui::dialogs::{
-    AboutDialog, ManualDialog, SettingsDialog, SoilCatalogDialog,
+    AboutDialog, DisclaimerDialog, ManualDialog, SettingsDialog, SoilCatalogDialog,
 };
 use geoestabil_rs::ui::theme::GeoEstabilTheme;
 use geoestabil_rs::utils::export_dxf_svg::VectorExporter;
@@ -35,6 +38,7 @@ fn make_test_app() -> GeoEstabilApp {
         manual_dialog: ManualDialog::default(),
         soil_catalog_dialog: SoilCatalogDialog::default(),
         settings_dialog: SettingsDialog::default(),
+        disclaimer_dialog: DisclaimerDialog::default(),
     }
 }
 

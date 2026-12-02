@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::core::project::GeoProject;
 use crate::core::types::EarthPressureTheory;
 use crate::engine::slope::results::SlopeAnalysisReport;
@@ -777,7 +780,7 @@ sub, sup { font-size: 0.74em; line-height: 0; }
             let _ = writeln!(html, "<div class=\"box\">\n<p>{}</p>", escape_html(&project.notes));
             let _ = writeln!(
                 html,
-                "<p>Os cálculos apresentados utilizam as equações de referência de ABNT NBR 11682:2009, ABNT NBR 6122:2022 e ABNT NBR 6118:2023 apenas para estudo acadêmico, ensino e experimentação computacional, podendo conter falhas ou limitações numéricas. NÃO utilize este relatório como peça técnica definitiva em obras ou projetos reais sem conferência manual completa, validação cruzada em outras ferramentas consolidadas de mercado, ensaios de campo e supervisão formal de profissional habilitado.</p>"
+                "<p>Os cálculos apresentados utilizam as equações de referência de ABNT NBR 11682:2009, ABNT NBR 6122:2022 e ABNT NBR 6118:2023 prioritariamente para estudo acadêmico, experimentações, testes preliminares e comparação de resultados. Este software NÃO substitui engenheiros civis/geotécnicos habilitados (ART/RRT — Leis nº 5.194/1966, nº 6.496/1977 e nº 12.378/2010), não é ferramenta profissional infalível ou validada para decisões definitivas em produção e nunca deve ser usado como ferramenta única de cálculo ou projeto executivo, podendo conter erros de codificação, inconsistências matemáticas e limitações de modelagem. Exige conferência manual independente, ensaios de campo (ABNT NBR 6484) e validação em ferramentas consolidadas.</p>"
             );
             let _ = writeln!(
                 html,
@@ -796,7 +799,7 @@ sub, sup { font-size: 0.74em; line-height: 0; }
             let _ = writeln!(html, "<div class=\"box\">\n<p>{}</p>", escape_html(&project.notes));
             let _ = writeln!(
                 html,
-                "<p>Computed outputs follow ABNT NBR 11682:2009, ABNT NBR 6122:2022, and ABNT NBR 6118:2023 reference equations strictly for academic study, teaching, and computational experimentation, and may contain bugs or numerical limitations. DO NOT use this report as definitive engineering documentation for real works or production projects without full manual verification, cross-checking against established commercial market tools, field testing, and licensed professional oversight.</p>"
+                "<p>Computed outputs follow ABNT NBR 11682:2009, ABNT NBR 6122:2022, and ABNT NBR 6118:2023 reference equations primarily for academic study, experimentation, preliminary checks, and result comparison. This software does NOT replace legally licensed civil/geotechnical engineers (ART/RRT — Laws No. 5,194/1966, No. 6,496/1977, and No. 12,378/2010), is not a certified or infallible tool for production decisions, and MUST NEVER be used as the sole calculation tool in construction projects, as it may contain coding bugs, mathematical inconsistencies, and modeling limitations. Users must perform independent manual checks, field borings (ABNT NBR 6484), and cross-verification with established tools.</p>"
             );
             let _ = writeln!(
                 html,
@@ -912,7 +915,7 @@ sub, sup { font-size: 0.74em; line-height: 0; }
             let _ = writeln!(md, "\n- **Armadura Horizontal de Distribuição:** $A_{{s,dist}} = {:.2}$ cm²/m → **{}**\n", wall_reinf.horizontal_distribution_as_cm2_m, wall_reinf.horizontal_distribution_rebar.localized_description(lang));
             md.push_str("## 6. Notas de Estudo, Conferência e Isenção\n");
             let _ = writeln!(md, "- **Observações de Estudo:** {}", project.notes);
-            md.push_str("- **Advertência Acadêmica e Isenção (AS IS):** Ferramenta auxiliar voltada exclusivamente a estudo acadêmico, ensino e experimentação; pode conter falhas de cálculo ou aproximações. NÃO usar de forma definitiva em produção sem conferência manual completa, validação em ferramentas consolidadas de mercado e acompanhamento por profissional habilitado. Suporte exclusivamente via e-mail (`linceu_lighthouse@outlook.com`), conforme disponibilidade e sem urgência.\n");
+            md.push_str("- **Advertência Técnica e Isenção (AS IS):** Ferramenta auxiliar gratuita destinada prioritariamente a estudo acadêmico, testes preliminares e comparação de resultados. NÃO substitui engenheiro habilitado (ART/RRT — Leis nº 5.194/1966, nº 6.496/1977 e nº 12.378/2010), não é ferramenta validada/infalível e nunca deve ser usada como única base em projetos executivos, podendo apresentar erros de código, inconsistências matemáticas e limitações de modelagem. Exige conferência manual independente, ensaios de campo (ABNT NBR 6484) e ferramentas consolidadas. Suporte exclusivamente via e-mail (`linceu_lighthouse@outlook.com`), conforme disponibilidade e sem urgência.\n");
             let _ = writeln!(md, "- **Identificação:** **{}** | {} | {} | Data: {}\n", project.effective_engineer_name(), project.crea_cau, project.art_rrt, project.date);
         } else {
             let _ = writeln!(md, "# GEOTECHNICAL & STRUCTURAL CALCULATION REPORT — {}\n", project.title);
@@ -983,7 +986,7 @@ sub, sup { font-size: 0.74em; line-height: 0; }
             let _ = writeln!(md, "\n- **Horizontal Distribution Steel:** $A_{{s,dist}} = {:.2}$ cm²/m → **{}**\n", wall_reinf.horizontal_distribution_as_cm2_m, wall_reinf.horizontal_distribution_rebar.localized_description(lang));
             md.push_str("## 6. Study Notes, Verification & Disclaimer\n");
             let _ = writeln!(md, "- **Study Notes:** {}", project.notes);
-            md.push_str("- **Academic Notice & Disclaimer (AS IS):** Auxiliary tool intended exclusively for academic study, teaching, and experimentation; may contain bugs or numerical approximations. DO NOT rely upon as definitive software in production without complete manual checking, cross-validation against established commercial market tools, and oversight by a licensed engineer. Support exclusively via email (`linceu_lighthouse@outlook.com`) per availability, without urgency.\n");
+            md.push_str("- **Technical Disclaimer & Exemption (AS IS):** Free auxiliary tool intended primarily for academic study, preliminary checks, and result comparison. Does NOT replace licensed engineers (ART/RRT — Laws No. 5,194/1966, No. 6,496/1977, and No. 12,378/2010), is not a validated/infallible tool, and MUST NOT be used as the sole basis in construction designs, as it may present coding errors, mathematical inconsistencies, and modeling limitations. Requires independent manual checks, field investigations (ABNT NBR 6484), and established tools. Support exclusively via email (`linceu_lighthouse@outlook.com`) per availability, without urgency.\n");
             let _ = writeln!(md, "- **Identification:** **{}** | {} | {} | Date: {}\n", project.effective_engineer_name(), project.crea_cau, project.art_rrt, project.date);
         }
         md
@@ -1415,7 +1418,7 @@ sub, sup { font-size: 0.74em; line-height: 0; }
             pdf.draw_bullet_list(&[
                 project.notes.clone(),
                 format!("Armadura horizontal de retração e distribuição: A_{{s,dist}} = {:.2} cm²/m → {}", wall_reinf.horizontal_distribution_as_cm2_m, wall_reinf.horizontal_distribution_rebar.localized_description(lang)),
-                "Ferramenta auxiliar de estudo acadêmico (ref. ABNT NBR 11682:2009, 6122:2022 e 6118:2023), fornecida AS-IS; exige conferência manual e validação em ferramentas consolidadas antes de uso profissional. Suporte apenas por e-mail (linceu_lighthouse@outlook.com), conforme disponibilidade e sem urgência.".into(),
+                "Ferramenta auxiliar gratuita de estudo/comparação (ref. ABNT NBR 11682, 6122 e 6118), fornecida AS-IS e sujeita a erros/inconsistências; NÃO substitui engenheiro habilitado (ART/RRT) nem ferramentas consolidadas, exigindo conferência manual e sondagens (NBR 6484). Suporte apenas por e-mail (linceu_lighthouse@outlook.com), sem urgência.".into(),
                 format!("Identificação: {} | {} | Registro: {} | Data: {}", project.effective_engineer_name(), project.crea_cau, project.art_rrt, project.date),
             ]);
         } else {
@@ -1517,7 +1520,7 @@ sub, sup { font-size: 0.74em; line-height: 0; }
             pdf.draw_bullet_list(&[
                 project.notes.clone(),
                 format!("Horizontal distribution steel: A_{{s,dist}} = {:.2} cm²/m → {}", wall_reinf.horizontal_distribution_as_cm2_m, wall_reinf.horizontal_distribution_rebar.localized_description(lang)),
-                "Auxiliary academic study tool (ref. ABNT NBR 11682:2009, 6122:2022, and 6118:2023) supplied AS-IS; requires full manual and established market-tool verification before professional use. Email-only support (linceu_lighthouse@outlook.com) by availability with no urgency.".into(),
+                "Free auxiliary study/comparison tool (ref. ABNT NBR 11682, 6122, and 6118) supplied AS-IS and subject to coding/modeling bugs; DOES NOT replace licensed engineers (ART/RRT) or established tools, requiring manual checks and field borings (NBR 6484). Email-only support (linceu_lighthouse@outlook.com), no urgency.".into(),
                 format!("Identification: {} | {} | Record: {} | Date: {}", project.effective_engineer_name(), project.crea_cau, project.art_rrt, project.date),
             ]);
         }

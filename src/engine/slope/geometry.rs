@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::core::types::Polyline;
 
 /// Encontra os pontos de interseção entre o arco inferior de um círculo e o perfil do terreno.

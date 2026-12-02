@@ -14,8 +14,8 @@
 
 # GeoEstabil — Notas de Engenharia de Software, Compilação e Empacotamento
 
-Versão documentada: `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+Versão documentada: `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
 
 ---
@@ -33,7 +33,7 @@ Para preservar a raiz do repositório limpa e evitar dispersão de artefatos int
 ### 2. Recursos Win32, Metadados PE e Ícones (`src/build.rs`)
 - O arquivo `src/build.rs` utiliza a biblioteca `winres` para compilar o ícone oficial multi-resolução (`src/assets/icons/geoestabil.ico`) diretamente na tabela de recursos PE (*Portable Executable*) do Windows;
 - O `build.rs` também estampa metadados formais no cabeçalho binário (Copyright de Fernando Nillsson Cidade, Descrição do Produto e Nome do Produto);
-- Em tempo de execução, a função `carregar_icone_janela()` (`src/utils/icons.rs`) tenta carregar o ícone oficial a partir de `src/assets/icons/` (ou `assets/icons/`) e conta com fallback garantido em memória através de `include_bytes!`.
+- Em tempo de execução, a função `carregar_icone_janela()` (`src/utils/icons.rs`) carrega o ícone oficial a partir de `src/assets/icons/` (ou `assets/icons/`), com recurso opcional em tempo de compilação apenas mediante a feature `official-branding`.
 
 ---
 
@@ -66,8 +66,8 @@ Para preservar a raiz do repositório limpa e evitar dispersão de artefatos int
 
 # GeoEstabil — Software Engineering, Build, and Packaging Notes
 
-Documented version: `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+Documented version: `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
 
 ---
@@ -85,7 +85,7 @@ To keep the repository root clean and prevent intermediate `rustc` compiler clut
 ### 2. Win32 Resources, PE Metadata, and Icons (`src/build.rs`)
 - The `src/build.rs` build script uses `winres` to compile the official multi-resolution icon (`src/assets/icons/geoestabil.ico`) directly into the Windows Portable Executable (PE) resource table;
 - `build.rs` also embeds formal metadata into the binary header (Copyright by Fernando Nillsson Cidade, Product Description, and Product Name);
-- At runtime, `carregar_icone_janela()` (`src/utils/icons.rs`) loads the official icon from `src/assets/icons/` (or `assets/icons/`) with a resilient in-memory fallback via `include_bytes!`.
+- At runtime, `carregar_icone_janela()` (`src/utils/icons.rs`) loads the official icon from `src/assets/icons/` (or `assets/icons/`), with optional compile-time bundling strictly under the opt-in `official-branding` Cargo feature.
 
 ---
 
@@ -109,6 +109,22 @@ To keep the repository root clean and prevent intermediate `rustc` compiler clut
 
 </details>
 
+**Root Path:** `GeoEstabil_rs`
+
+```
+.gitattributes
+.gitignore
+Cargo.lock
+Cargo.toml
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+LICENSE
+MANUAL.md
+OBSERVACAO.md
+README.md
+SECURITY.md
+```
+
 **Root Path:** `GeoEstabil_rs\src`
 
 ```
@@ -122,7 +138,7 @@ To keep the repository root clean and prevent intermediate `rustc` compiler clut
 │   │   ├── 📄 CLC_en_US - GeoEstabil.txt
 │   │   └── 📄 CLC_pt_BR - GeoEstabil.txt
 │   ├── 📁 COPYRIGHT
-│   │   ├── 📄 AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt
+│   │   ├── 📄 AVISO DE COPYRIGHT E MARCAS_pt_BR.txt
 │   │   └── 📄 COPYRIGHT AND TRADEMARK NOTICE_en_US.txt
 │   ├── 📁 EULA
 │   │   ├── 📄 EULA_en_US - GeoEstabil.txt
@@ -133,12 +149,8 @@ To keep the repository root clean and prevent intermediate `rustc` compiler clut
 │   │   ├── 📄 BSD License Clause-3.txt
 │   │   ├── 📄 Boost Software License 1.0.txt
 │   │   ├── 📄 GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt
-│   │   ├── 📄 GNU GENERAL PUBLIC LICENSE Version 3.txt
-│   │   ├── 📄 GNU LESSER GENERAL PUBLIC LICENSE Version 2.1.txt
-│   │   ├── 📄 GNU LESSER GENERAL PUBLIC LICENSE Version 3.txt
 │   │   ├── 📄 ISC LICENSE.txt
 │   │   ├── 📄 MIT License.txt
-│   │   ├── 📄 PYTHON SOFTWARE FOUNDATION LICENSE.txt
 │   │   ├── 📄 SIL Open Font License 1.1.txt
 │   │   ├── 📄 SQLite Is Public Domain.txt
 │   │   ├── 📄 Ubuntu Font Licence 1.0.txt
@@ -205,6 +217,7 @@ To keep the repository root clean and prevent intermediate `rustc` compiler clut
 ├── 📁 ui
 │   ├── 📁 dialogs
 │   │   ├── 🦀 about_dialog.rs
+│   │   ├── 🦀 disclaimer_dialog.rs
 │   │   ├── 🦀 doc_renderer.rs
 │   │   ├── 🦀 manual_dialog.rs
 │   │   ├── 🦀 mod.rs
@@ -261,12 +274,14 @@ To keep the repository root clean and prevent intermediate `rustc` compiler clut
 **Root Path:** `GeoEstabil_rs\docs`
 
 ```
+├── 📝 CLA.md
 ├── 📝 MIGRATION_REPORT.md
 ├── 📝 architecture.md
 ├── 📝 cli-reference.md
 ├── 📝 compliance.md
 ├── 📝 licensing.md
-├── 📝 release-v2026.11.22.0.md
+├── 📝 privacy-policy.md
+├── 📝 release-v2026.12.1.0.md
 ├── 📝 security-model.md
 ├── 📝 suggested-issues.md
 └── 📝 user-guide.md

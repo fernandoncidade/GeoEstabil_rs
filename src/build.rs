@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 fn main() {
     println!("cargo:rerun-if-changed=src/assets/icons/geoestabil.ico");
     println!("cargo:rerun-if-changed=src/build.rs");
@@ -11,7 +14,7 @@ fn main() {
             res.set("ProductName", "GeoEstabil");
             res.set("ProductVersion", env!("CARGO_PKG_VERSION"));
             res.set("CompanyName", "Fernando Nillsson Cidade");
-            res.set("LegalCopyright", "Copyright © 2026 Fernando Nillsson Cidade");
+            res.set("LegalCopyright", "Copyright (C) 2025-2026 Fernando Nillsson Cidade");
             let _ = res.compile();
         }
     }

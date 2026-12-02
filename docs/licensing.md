@@ -1,4 +1,4 @@
-# Licenciamento e Esclarecimento Comercial / Licensing & Commercial Model — GeoEstabil
+# Arquitetura de Licenciamento / Licensing Architecture — GeoEstabil
 
 <p align="center">
   <b>Selecione o idioma / Select language:</b><br>
@@ -12,66 +12,57 @@
 <details>
 <summary><b>Clique para expandir / recolher o documento de licenciamento em Português</b></summary><br>
 
-# GeoEstabil — Licenciamento, Termos de Código Aberto e Esclarecimento Comercial
+# GeoEstabil — Licenciamento, Direitos Reservados e Termos Gratuitos
 
-**Versão:** `2026.11.22.0` (Cargo: `2026.11.22`)  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0` (Cargo: `2026.12.1`)  
+**Data:** `1 de dezembro de 2026`  
 **Licença do Código-Fonte:** GNU Affero General Public License v3.0 (`GNU AGPLv3` / `AGPL-3.0-only`)  
 **Autor e Titular dos Direitos Autorais:** Fernando Nillsson Cidade  
 **Suporte (exclusivamente via e-mail, por disponibilidade e sem urgência):** `linceu_lighthouse@outlook.com`
 
 ---
 
-## 1. Visão Geral do Modelo de Licenciamento
+## 1. Visão Geral da Arquitetura Híbrida de Licenciamento
 
-O **GeoEstabil** (`geoestabil.exe` e `geoestabil-cli.exe`) é disponibilizado de forma simples e transparente sob modelo de **Duplo Licenciamento**, com base na titularidade exclusiva dos direitos autorais de **Fernando Nillsson Cidade**:
+O **GeoEstabil™** (`geoestabil.exe` e `geoestabil-cli.exe`) combina código aberto copyleft para o software com reserva expressa sobre documentação/identidade visual e termos gratuitos para o pacote oficial na Microsoft Store:
 
-| Componente | Licença | Usos Permitidos e Condições |
+| Camada / Componente | Instrumento Jurídico | Direitos e Obrigações |
 |---|---|---|
-| **Código-Fonte (Repositório Público)** | [GNU AGPLv3](../LICENSE) | Livre para estudo, execução, modificação, compilação e compartilhamento (comercial ou não comercial), mantendo créditos autorais, licença GNU AGPLv3 nas derivações e reserva de marca da Seção 7(e). |
-| **Binários Oficiais da Microsoft Store** | EULA Comercial / CLC (`src/assets/EULA/`, `src/assets/CLC/`) | Uso do aplicativo distribuído pela Microsoft Store sem obrigação de abertura de código da GNU AGPLv3 aplicável ao código-fonte público. |
-| **Documentação em `src/assets/`** | Autoria do Projeto (Uso Livre em Forks) | Os textos de suporte e distribuição podem ser livremente adaptados, editados, substituídos ou removidos por mantenedores de forks, respeitando a marca `"GeoEstabil"`. |
-| **Binários Compilados por Terceiros** | GNU AGPLv3 | Livres para compilar e distribuir por conta própria, desde que acompanhados do código-fonte correspondente sob a GNU AGPLv3. |
-| **Crates Rust Upstream, Fontes e SQLite** | MIT / Apache-2.0 / BSD / OFL-1.1 / Domínio Público | Atribuições preservadas conforme as licenças permissivas originais; `self_cell` eleito sob `Apache-2.0`; SQLite em Domínio Público. |
+| **Código-Fonte (GitHub / Forks)** | [GNU AGPLv3](../LICENSE) (`AGPL-3.0-only`) | Liberdade para estudar, modificar, compilar, distribuir e comercializar código derivado sob reciprocidade copyleft (§13 AGPLv3) e preservação de créditos. |
+| **Documentação, Textos & Ícones Originais (`docs/`, `src/assets/`)** | **Todos os Direitos Reservados** (`AVISO DE COPYRIGHT E MARCAS_pt_BR.txt`) | O código compila sem ativos reservados (`--no-default-features`). Forks devem produzir manuais, `EULA`, Política de Privacidade e marca próprios (Seções 7c/7e). |
+| **Pacote Oficial na Microsoft Store (Gratuito)** | **EULA + CLC + SALT** ([EULA](../src/assets/EULA/EULA_pt_BR%20-%20GeoEstabil.txt), [CLC](../src/assets/CLC/CLC_pt_BR%20-%20GeoEstabil.txt)) | Aplicação **100% gratuita** para usuário final; precedência dos Termos Padrão da Microsoft Store (SALT); sem suporte nem cobertura de privacidade pela Microsoft. |
+| **Contribuições Comunitárias (Pull Requests)** | **[CLA + DCO](CLA.md)** | Certificação de origem (`Signed-off-by`) e autorização para redistribuição tanto sob GNU AGPLv3 quanto no pacote oficial gratuito da Microsoft Store. |
+| **Crates Rust Upstream, Fontes & SQLite** | MIT / Apache-2.0 / BSD / BSL-1.0 / ISC / Zlib / Unicode-3.0 / OFL-1.1 / Ubuntu-1.0 / Domínio Público | Atribuições preservadas em [`NOTICES`](../src/assets/NOTICES/NOTICE_pt_BR.txt) (`12` licenças auditadas; `self_cell` eleito sob `Apache-2.0`; SQLite em Domínio Público). |
 
 ---
 
-## 2. Direitos de Código Aberto (GNU AGPLv3) e Marca (Seção 7e)
+## 2. Código-Fonte (GNU AGPLv3) e Fronteira Autoral (Seções 7c e 7e)
 
-Todo o código-fonte público do **GeoEstabil** — incluindo os módulos de estabilidade de taludes (Fellenius, Bishop Simplificado, Janbu Simplificado com paralelismo via Rayon), empuxos e muros de arrimo (Rankine, Coulomb, tombamento, deslizamento, excentricidade e Hansen/Meyerhof), cálculos didáticos de concreto armado (referência NBR 6118), interface `egui`/`wgpu`, persistência local SQLite, exportações HTML5/PDF/Markdown/SVG e CLI `geoestabil-cli.exe` — é licenciado sob a **GNU Affero General Public License v3 (`AGPL-3.0-only`)**.
+Todo o código-fonte em Rust (`src/`, `version/`) — abrangendo estabilidade de taludes (Fellenius, Bishop Simplificado, Janbu Simplificado via Rayon), empuxos e arrimos (Rankine, Coulomb, Hansen/Meyerhof), concreto armado didático (ref. NBR 6118), GUI `egui`/`wgpu`, SQLite local, memoriais HTML5/PDF/Markdown/SVG e CLI `geoestabil-cli.exe` — é licenciado sob **GNU Affero General Public License v3 (`AGPL-3.0-only`)**.
 
-- Qualquer distribuição de versão modificada ou disponibilização em rede (Seção 13) deve manter a **GNU AGPLv3** e disponibilizar o respectivo código-fonte modificado;
-- Nos termos da **Seção 7(e)** da GNU AGPLv3, a licença do código não transfere direitos sobre o nome ou marca **"GeoEstabil"**; forks ou builds modificados de terceiros devem usar nome próprio e não sugerir endosso oficial do autor.
-
----
-
-## 3. Duplo Licenciamento, Suporte por E-mail e Isenção de Garantias
-
-O projeto adota um modelo simples de **Duplo Licenciamento**:
-1. **Edição Comunitária (GNU AGPLv3):** Acesso aberto e gratuito ao código-fonte para estudo acadêmico, ensino, modificação e compartilhamento;
-2. **Edição Comercial (Microsoft Store):** Binários distribuídos na Microsoft Store sob **EULA** (`src/assets/EULA/`) e **CLC** (`src/assets/CLC/`), dispensando o adquirente da loja das obrigações de reciprocidade da GNU AGPLv3.
-
-> **Declaração Expressa de Fernando Nillsson Cidade:**  
-> Eu, **Fernando Nillsson Cidade**, autor original e titular dos direitos autorais do **GeoEstabil**, autorizo qualquer pessoa a usar, estudar, copiar, modificar e redistribuir o código-fonte público deste projeto sob os termos da **GNU AGPLv3**.  
-> As contribuições submetidas voluntariamente no repositório seguem o mesmo espírito aberto, sem exigência de contratos complexos (CLA/DCO), permitindo que o projeto permaneça simples para a comunidade e compatível com as edições oficiais.  
-> Todo eventual suporte técnico relacionado ao software é prestado **exclusivamente via e-mail (`linceu_lighthouse@outlook.com`)**, **conforme a disponibilidade do autor e sem obrigação de urgência, SLA ou prazo mínimo**.
-
-O software é ferramenta auxiliar de estudo acadêmico fornecida **"no estado em que se encontra" ("AS IS")**, sem garantias expressas ou implícitas. Os resultados não substituem conferência manual, ferramentas consolidadas de mercado, ensaios reais ou acompanhamento por profissional habilitado, ficando o autor integralmente isento por qualquer uso indevido ou aplicação produtiva por conta e risco do usuário.
+- Qualquer redistribuição ou disponibilização em rede (§13) de versão modificada mantém obrigatoriamente a **GNU AGPLv3** com oferta integral do código-fonte correspondente;
+- Manuais (`README.md`, `MANUAL.md`, `docs/`), textos institucionais (`src/assets/`), logotipo e a marca não registrada **"GeoEstabil™"** permanecem reservados ao titular original (Lei nº 9.610/1998 e Convenção de Berna).
 
 ---
 
-## 4. Documentação em `src/assets/` e Flexibilidade para Forks
+## 3. Pacote Oficial Gratuito (Microsoft Store), Suporte e Isenção ("AS IS")
 
-Os textos informativos e contratuais em `src/assets/` (`ABOUT`, `CLC`, `COPYRIGHT`, `EULA`, `LICENSES`, `NOTICES`, `PRIVACY_POLICY`, `RELEASE`) destinam-se à distribuição oficial do projeto:
-- Desenvolvedores que criarem *forks* têm liberdade para editar, traduzir, substituir ou remover esses arquivos conforme suas necessidades locais, preservando os créditos autorais e a distinção nominal da marca.
+O aplicativo publicado na **Microsoft Store (ID `9P9BDZ9RHRC7`)** é distribuído gratuitamente sob os Termos Padrão da Loja (**SALT**), o **EULA Oficial** e as **Cláusulas de Limitação de Responsabilidade e Escopo (CLC)**, em conjunto com a [Política de Privacidade 100% Local-First](privacy-policy.md).
+
+> **Resumo Obrigatório (Uso Auxiliar e Responsabilidade Técnica):**  
+> **1.** O GeoEstabil NÃO substitui Engenheiros Civis/Geotécnicos habilitados com emissão de ART/RRT (Leis nº 5.194/1966, nº 6.496/1977 e nº 12.378/2010).  
+> **2.** NÃO constitui ferramenta profissional certificada ou validada para projetos definitivos em produção.  
+> **3.** Destina-se prioritariamente a estudos acadêmicos, experimentações e comparações preliminares.  
+> **4.** Nunca deve ser utilizado como ferramenta única de cálculo ou execução em obras (CP art. 256; CDC art. 39, VIII).  
+> **5.** Pode apresentar erros algorítmicos, inconsistências matemáticas e limitações de modelagem (CC art. 392; AGPLv3 §§15–16; UCC § 2-316).  
+> **6.** Exige conferência manual integral, sondagens (ABNT NBR 6484) e validação em softwares consolidados sob supervisão de profissional habilitado.  
+> Suporte prestado **exclusivamente via e-mail (`linceu_lighthouse@outlook.com`)**, **conforme a disponibilidade e sem obrigação de urgência**.
 
 ---
 
-## 5. Dependências de Terceiros e Normas ABNT
+## 4. Normas ABNT e Privacidade
 
-O **GeoEstabil** utiliza exclusivamente bibliotecas compatíveis com código aberto permissivo ou Domínio Público (`egui`/`eframe`, `wgpu`, `rayon`, `rusqlite` + SQLite em Domínio Público, `serde`, `chrono`, `rfd`, `self_cell` eleito como `Apache-2.0`, `windows-sys` e fontes `OFL-1.1` / `Ubuntu Font Licence 1.0`).
-
-As normas técnicas eventualmente mencionadas (como ABNT NBR 11682, NBR 6122, NBR 6118 e NBR 6484) são de titularidade exclusiva da **Associação Brasileira de Normas Técnicas (ABNT)** (<https://www.abnt.org.br>). O GeoEstabil não possui vínculo nem certificação da ABNT e não distribui textos normativos protegidos.
+As normas técnicas referenciadas (ABNT NBR 11682, NBR 6122, NBR 6118, NBR 6484 e correlatas) pertencem exclusivamente à **ABNT** (<https://www.abnt.org.br>); o software não reproduz textos normativos protegidos e não possui endosso da ABNT. Consulte a [Política de Privacidade](privacy-policy.md) para detalhes de LGPD, GDPR e ausência de telemetria.
 
 </details>
 
@@ -82,65 +73,56 @@ As normas técnicas eventualmente mencionadas (como ABNT NBR 11682, NBR 6122, NB
 <details>
 <summary><b>Click to expand / collapse the licensing document in English</b></summary><br>
 
-# GeoEstabil — Licensing, Open-Source Terms & Commercial Clarification
+# GeoEstabil — Licensing Architecture, Copyright Boundaries & Free Store Terms
 
-**Version:** `2026.11.22.0` (Cargo: `2026.11.22`)  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0` (Cargo: `2026.12.1`)  
+**Date:** `December 1, 2026`  
 **Source Code License:** GNU Affero General Public License v3.0 (`GNU AGPLv3` / `AGPL-3.0-only`)  
 **Author & Copyright Holder:** Fernando Nillsson Cidade  
 **Support (email only, by availability, no urgency):** `linceu_lighthouse@outlook.com`
 
 ---
 
-## 1. Licensing Model Overview
+## 1. Hybrid Licensing Architecture Overview
 
-**GeoEstabil** (`geoestabil.exe` and `geoestabil-cli.exe`) is made available under a simple and transparent **Dual-Licensing** framework grounded in the exclusive copyright ownership of **Fernando Nillsson Cidade**:
+**GeoEstabil™** (`geoestabil.exe` and `geoestabil-cli.exe`) pairs copyleft open-source code licensing with copyright reservation over original docs/branding and clear free end-user terms for the Microsoft Store package:
 
-| Component | License | Permitted Uses & Conditions |
+| Layer / Component | Legal Instrument | Rights & Obligations |
 |---|---|---|
-| **Source Code (Public Repository)** | [GNU AGPLv3](../LICENSE) | Free to study, execute, modify, compile, and share (commercially or non-commercially), preserving authorship credits, GNU AGPLv3 on derivatives, and Section 7(e) trademark notice. |
-| **Official Microsoft Store Binaries** | Commercial EULA / CLC (`src/assets/EULA/`, `src/assets/CLC/`) | Use of Store-distributed binaries without triggering GNU AGPLv3 source-disclosure obligations applicable to the open-source codebase. |
-| **Documentation in `src/assets/`** | Project Authorship (Free Developer Grant) | Reference distribution texts that fork maintainers may freely adapt, edit, replace, or remove while respecting `"GeoEstabil"` brand naming. |
-| **Third-Party Compiled Binaries** | GNU AGPLv3 | Free to build and distribute under your own responsibility, accompanied by the corresponding source code under GNU AGPLv3. |
-| **Upstream Rust Crates, Fonts & SQLite** | MIT / Apache-2.0 / BSD / OFL-1.1 / Public Domain | Upstream attributions preserved under permissive licenses; `self_cell` elected as `Apache-2.0`; SQLite in Public Domain. |
+| **Source Code (GitHub / Forks)** | [GNU AGPLv3](../LICENSE) (`AGPL-3.0-only`) | Freedom to study, modify, build, redistribute, and commercially offer derivatives under copyleft reciprocity (AGPLv3 §13) and authorship attribution. |
+| **Original Docs, Institutional Texts & Icons (`docs/`, `src/assets/`)** | **All Rights Reserved** (`COPYRIGHT AND TRADEMARK NOTICE_en_US.txt`) | Source compiles cleanly without reserved assets (`--no-default-features`). Forks must supply own manuals, `EULA`, Privacy Policy, and branding (§§7c/7e). |
+| **Official Microsoft Store Package (Free)** | **EULA + CLC + SALT** ([EULA](../src/assets/EULA/EULA_en_US%20-%20GeoEstabil.txt), [CLC](../src/assets/CLC/CLC_en_US%20-%20GeoEstabil.txt)) | **100% free** end-user binary; Microsoft Store Standard Application License Terms (SALT) prevail on conflict; Microsoft provides no support or privacy coverage. |
+| **Community Contributions (Pull Requests)** | **[CLA + DCO](CLA.md#enus)** | Origin certification (`Signed-off-by`) and permission to distribute under both GNU AGPLv3 and the free official Microsoft Store package. |
+| **Upstream Rust Crates, Fonts & SQLite** | MIT / Apache-2.0 / BSD / BSL-1.0 / ISC / Zlib / Unicode-3.0 / OFL-1.1 / Ubuntu-1.0 / Public Domain | Attributions preserved in [`NOTICES`](../src/assets/NOTICES/NOTICE_en_US.txt) (`12` audited licenses; `self_cell` elected as `Apache-2.0`; Public-Domain SQLite). |
 
 ---
 
-## 2. Open-Source Rights (GNU AGPLv3) & Trademark Notice (Section 7e)
+## 2. Source Code License (GNU AGPLv3) & Authorship Boundary (Sections 7c & 7e)
 
-All public source code of **GeoEstabil** — including slope stability modules (Fellenius, Simplified Bishop, Simplified Janbu with Rayon parallelism), earth pressures and retaining walls (Rankine, Coulomb, overturning, sliding, eccentricity, and Hansen/Meyerhof), educational reinforced concrete sizing (NBR 6118 reference), `egui`/`wgpu` UI, local SQLite storage, HTML5/PDF/Markdown/SVG exports, and `geoestabil-cli.exe` — is licensed under the **GNU Affero General Public License v3 (`AGPL-3.0-only`)**.
+All Rust source code (`src/`, `version/`) — covering slope stability solvers (Fellenius, Simplified Bishop, Simplified Janbu via Rayon), earth pressures and retaining walls (Rankine, Coulomb, Hansen/Meyerhof), didactic RC checks (NBR 6118 ref.), `egui`/`wgpu` UI, local SQLite storage, HTML5/PDF/Markdown/SVG exports, and `geoestabil-cli.exe` — is licensed under **GNU Affero General Public License v3 (`AGPL-3.0-only`)**.
 
-- Any distribution of modified versions or network-hosted services (Section 13) must preserve **GNU AGPLv3** and provide the corresponding modified source code;
-- Under **Section 7(e)** of GNU AGPLv3, this source license grants no rights in the `"GeoEstabil"` name or mark; third-party forks must adopt distinct names and not imply official endorsement.
-
----
-
-## 3. Dual-Licensing, Email-Only Support & Warranty Disclaimer
-
-The project operates a simple **Dual-Licensing** model:
-1. **Community Edition (GNU AGPLv3):** Free open access to the source code for academic study, teaching, modification, and sharing;
-2. **Commercial Edition (Microsoft Store):** Binaries distributed via the Microsoft Store under our **EULA** (`src/assets/EULA/`) and **CLC** (`src/assets/CLC/`), exempting Store buyers from GNU AGPLv3 copyleft obligations.
-
-> **Express Statement by Fernando Nillsson Cidade:**  
-> I, **Fernando Nillsson Cidade**, original creator and copyright holder of **GeoEstabil**, authorize anyone to use, study, copy, modify, and redistribute the public source code of this project under **GNU AGPLv3**.  
-> Voluntary contributions to the repository follow this same open spirit without heavy legal bureaucracy (CLA/DCO), keeping the project simple for contributors and compatible with official distributions.  
-> Any support related to this software is provided **exclusively via email (`linceu_lighthouse@outlook.com`)**, **according to the author's availability and with no obligation of urgency, SLA, or guaranteed timeline**.
-
-This software is an auxiliary academic study tool provided **"AS IS"** without express or implied warranties. Outputs do not replace manual verification, established market software, field testing, or oversight by a licensed professional, and the author is wholly exempt from liability for improper use or production deployment at the user's sole risk.
+- Any distribution or network deployment (§13) of modified source code must retain **GNU AGPLv3** and provide corresponding modified source code;
+- Original manuals (`README.md`, `MANUAL.md`, `docs/`), institutional texts (`src/assets/`), logo assets, and the unregistered mark **"GeoEstabil™"** remain exclusively copyright-reserved to the original author (Brazilian Law No. 9,610/1998 and Berne Convention).
 
 ---
 
-## 4. Documentation in `src/assets/` & Fork Flexibility
+## 3. Official Free Microsoft Store Release, Support & Disclaimer ("AS IS")
 
-The reference and packaging documents under `src/assets/` (`ABOUT`, `CLC`, `COPYRIGHT`, `EULA`, `LICENSES`, `NOTICES`, `PRIVACY_POLICY`, `RELEASE`) are provided for official distribution:
-- Downstream fork maintainers are free to edit, translate, replace, or remove these files to suit their local requirements while retaining original authorship attribution and distinct fork branding.
+The application published on the **Microsoft Store (Store ID `9P9BDZ9RHRC7`)** is distributed free of charge under the Store **SALT**, our **Official EULA**, and our **Liability Limitation Clauses (CLC)**, accompanied by our [100% Local-First Privacy Policy](privacy-policy.md#enus).
+
+> **Mandatory Summary (Auxiliary Scope & Engineering Responsibility):**  
+> **1.** GeoEstabil does NOT replace licensed Civil/Geotechnical Engineers authorized to file ART/RRT records (Laws No. 5,194/1966, No. 6,496/1977, and No. 12,378/2010).  
+> **2.** It is NOT a certified, infallible, or validated production tool suitable for unsupervised real-world engineering decisions.  
+> **3.** It is intended primarily for academic study, computational experiments, and preliminary checks.  
+> **4.** Never use it as the sole calculation or validation tool on projects intended for execution (Penal Code Art. 256; CDC Art. 39, VIII).  
+> **5.** It may contain coding defects, math inconsistencies, and modeling limitations (Civil Code Art. 392; AGPLv3 §§15–16; UCC § 2-316).  
+> **6.** Requires complete manual verification, field borings (ABNT NBR 6484), and cross-checking with established market software under licensed supervision.  
+> Technical support is provided **exclusively via email (`linceu_lighthouse@outlook.com`)**, **by availability and without obligation of urgency**.
 
 ---
 
-## 5. Third-Party Dependencies & ABNT Intellectual Property
+## 4. ABNT Standards & Privacy
 
-**GeoEstabil** relies exclusively on permissively licensed or Public-Domain crates (`egui`/`eframe`, `wgpu`, `rayon`, `rusqlite` + Public-Domain SQLite, `serde`, `chrono`, `rfd`, `self_cell` elected under `Apache-2.0`, `windows-sys`, and `OFL-1.1` / `Ubuntu Font Licence 1.0` fonts).
-
-Any referenced technical standards (such as ABNT NBR 11682, NBR 6122, NBR 6118, and NBR 6484) belong exclusively to **Associação Brasileira de Normas Técnicas (ABNT)** (<https://www.abnt.org.br>). GeoEstabil is not affiliated with or endorsed by ABNT and does not distribute protected standard texts.
+Referenced technical standards (ABNT NBR 11682, NBR 6122, NBR 6118, NBR 6484, and allied codes) belong exclusively to **ABNT** (<https://www.abnt.org.br>); the software distributes zero copyrighted standard texts and carries zero ABNT endorsement. See our [Privacy Policy](privacy-policy.md#enus) regarding LGPD, GDPR, and zero telemetry.
 
 </details>

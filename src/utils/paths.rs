@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use std::borrow::Cow;
 use std::path::{Path, PathBuf};
 
@@ -59,6 +62,45 @@ pub fn save_language_code_to_file(path: &Path, code: &str) -> std::io::Result<()
 /// Persiste a preferência de idioma em `%APPDATA%\GeoEstabil\language_config.json`.
 pub fn save_language_code(code: &str) {
     let _ = save_language_code_to_file(&get_language_config_path(), code);
+}
+
+/// Retorna o caminho do marcador local de aceite inicial de limitação técnica (`%APPDATA%\GeoEstabil\disclaimer_ack.json`).
+pub fn get_disclaimer_ack_path() -> PathBuf {
+    let mut p = get_app_data_dir();
+    p.push("disclaimer_ack.json");
+    p
+}
+
+/// Verifica se o usuário já confirmou ciência das limitações técnicas iniciais (ignorado em testes e CI).
+pub fn has_accepted_disclaimer() -> bool {
+    if cfg!(test)
+        || std::env::var("GEOESTABIL_SKIP_DISCLAIMER")
+            .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+            .unwrap_or(false)
+    {
+        return true;
+    }
+    let p = get_disclaimer_ack_path();
+    std::fs::read_to_string(p)
+        .ok()
+        .and_then(|raw| serde_json::from_str::<serde_json::Value>(&raw).ok())
+        .and_then(|v| v.get("accepted_v1").and_then(|b| b.as_bool()))
+        .unwrap_or(false)
+}
+
+/// Grava a confirmação local de ciência do aviso técnico inicial em `%APPDATA%\GeoEstabil\disclaimer_ack.json`.
+pub fn save_disclaimer_accepted() {
+    let p = get_disclaimer_ack_path();
+    if let Some(parent) = p.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let payload = serde_json::json!({
+        "accepted_v1": true,
+        "version": env!("CARGO_PKG_VERSION"),
+    });
+    if let Ok(formatted) = serde_json::to_string_pretty(&payload) {
+        let _ = std::fs::write(p, format!("{formatted}\n"));
+    }
 }
 
 /// Extrai o caminho de um arquivo de projeto `.geoestabil` passado via linha de comando (ex.: associação no Windows Explorer `"%1"`).

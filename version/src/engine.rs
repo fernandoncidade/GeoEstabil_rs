@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -391,7 +394,7 @@ pub fn get_all_file_entries(base_dir: &Path) -> Vec<FileEntry> {
         FileEntry { key: "clc_en".into(), rel_path: format!("{}/CLC/CLC_en_US - GeoEstabil.txt", asset_prefix), default_group: "CLC".into(), lang: "en".into(), is_updatable: true },
 
         // COPYRIGHT
-        FileEntry { key: "copyright_pt".into(), rel_path: format!("{}/COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt", asset_prefix), default_group: "COPYRIGHT".into(), lang: "pt".into(), is_updatable: true },
+        FileEntry { key: "copyright_pt".into(), rel_path: format!("{}/COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt", asset_prefix), default_group: "COPYRIGHT".into(), lang: "pt".into(), is_updatable: true },
         FileEntry { key: "copyright_en".into(), rel_path: format!("{}/COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt", asset_prefix), default_group: "COPYRIGHT".into(), lang: "en".into(), is_updatable: true },
 
         // ABOUT
@@ -654,9 +657,9 @@ pub fn build_patterns() -> HashMap<String, Vec<&'static str>> {
     map.insert("library_geoestabil_txt".into(), vec![
         r#"(?i)docs[/\\]release-v[0-9]+(?:\.[0-9]+){1,3}\.md"#,
         r#"(?m)^Versão:\s*[0-9]+(?:\.[0-9]+){1,3}\s*\(Cargo:\s*[0-9]+(?:\.[0-9]+){1,2}\)\s*\|\s*Data:\s*.*$"#,
-        r#"(?m)^DESTAQUES DA VERSÃO\s+[0-9]+(?:\.[0-9]+){1,3}\s+\(LANÇAMENTO INICIAL COMERCIAL E OPEN-SOURCE\)\r?$"#,
+        r#"(?m)^DESTAQUES DA VERSÃO\s+[0-9]+(?:\.[0-9]+){1,3}\s+\(LANÇAMENTO GRATUITO MICROSOFT STORE & OPEN-SOURCE\)\r?$"#,
         r#"(?m)^Version:\s*[0-9]+(?:\.[0-9]+){1,3}\s*\(Cargo:\s*[0-9]+(?:\.[0-9]+){1,2}\)\s*\|\s*Date:\s*.*$"#,
-        r#"(?m)^HIGHLIGHTS IN VERSION\s+[0-9]+(?:\.[0-9]+){1,3}\s+\(INITIAL COMMERCIAL & OPEN-SOURCE RELEASE\)\r?$"#,
+        r#"(?m)^HIGHLIGHTS IN VERSION\s+[0-9]+(?:\.[0-9]+){1,3}\s+\(FREE MICROSOFT STORE & OPEN-SOURCE RELEASE\)\r?$"#,
     ]);
 
     map
@@ -1474,10 +1477,10 @@ pub fn update_geoestabil_txt(text: &str, pt: &LangInput, en: &LangInput) -> Stri
         |caps| format!("{}{}{}{}{}{}{}", &caps[1], pt_ver, &caps[3], pt_cargo, &caps[5], pt_date, &caps[7]),
     );
 
-    // 3. DESTAQUES DA VERSÃO <ver> (LANÇAMENTO INICIAL COMERCIAL E OPEN-SOURCE)
+    // 3. DESTAQUES DA VERSÃO <ver> (LANÇAMENTO GRATUITO MICROSOFT STORE & OPEN-SOURCE)
     updated = replace_with_caps(
         &updated,
-        r#"(?m)^(DESTAQUES DA VERSÃO\s+)([0-9]+(?:\.[0-9]+){1,3})(\s+\(LANÇAMENTO INICIAL COMERCIAL E OPEN-SOURCE\)\r?$)"#,
+        r#"(?m)^(DESTAQUES DA VERSÃO\s+)([0-9]+(?:\.[0-9]+){1,3})(\s+\(LANÇAMENTO GRATUITO MICROSOFT STORE & OPEN-SOURCE\)\r?$)"#,
         |caps| format!("{}{}{}", &caps[1], pt_ver, &caps[3]),
     );
 
@@ -1488,10 +1491,10 @@ pub fn update_geoestabil_txt(text: &str, pt: &LangInput, en: &LangInput) -> Stri
         |caps| format!("{}{}{}{}{}{}{}", &caps[1], en_ver, &caps[3], en_cargo, &caps[5], en_date, &caps[7]),
     );
 
-    // 5. HIGHLIGHTS IN VERSION <ver> (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
+    // 5. HIGHLIGHTS IN VERSION <ver> (FREE MICROSOFT STORE & OPEN-SOURCE RELEASE)
     updated = replace_with_caps(
         &updated,
-        r#"(?m)^(HIGHLIGHTS IN VERSION\s+)([0-9]+(?:\.[0-9]+){1,3})(\s+\(INITIAL COMMERCIAL & OPEN-SOURCE RELEASE\)\r?$)"#,
+        r#"(?m)^(HIGHLIGHTS IN VERSION\s+)([0-9]+(?:\.[0-9]+){1,3})(\s+\(FREE MICROSOFT STORE & OPEN-SOURCE RELEASE\)\r?$)"#,
         |caps| format!("{}{}{}", &caps[1], en_ver, &caps[3]),
     );
 
@@ -1744,16 +1747,16 @@ mod tests {
         let txt = r#"
 "C:\Users\ferna\APLICATIVOS\RS\GeoEstabil_rs\docs\release-v2026.11.11.0.md";
 Versão: 2026.11.11.0 (Cargo: 2026.11.11) | Data: 11 de novembro de 2026
-DESTAQUES DA VERSÃO 2026.11.11.0 (LANÇAMENTO INICIAL COMERCIAL E OPEN-SOURCE)
+DESTAQUES DA VERSÃO 2026.11.11.0 (LANÇAMENTO GRATUITO MICROSOFT STORE & OPEN-SOURCE)
 Version: 2026.11.11.0 (Cargo: 2026.11.11) | Date: November 11, 2026
-HIGHLIGHTS IN VERSION 2026.11.11.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
+HIGHLIGHTS IN VERSION 2026.11.11.0 (FREE MICROSOFT STORE & OPEN-SOURCE RELEASE)
 "#;
         let up_txt = update_geoestabil_txt(txt, &pt, &en);
         assert!(up_txt.contains(r#"docs\release-v2027.5.10.0.md"#));
         assert!(up_txt.contains("Versão: 2027.5.10.0 (Cargo: 2027.5.10) | Data: 10 de maio de 2027"));
-        assert!(up_txt.contains("DESTAQUES DA VERSÃO 2027.5.10.0 (LANÇAMENTO INICIAL COMERCIAL E OPEN-SOURCE)"));
+        assert!(up_txt.contains("DESTAQUES DA VERSÃO 2027.5.10.0 (LANÇAMENTO GRATUITO MICROSOFT STORE & OPEN-SOURCE)"));
         assert!(up_txt.contains("Version: 2027.5.10.0 (Cargo: 2027.5.10) | Date: May 10, 2027"));
-        assert!(up_txt.contains("HIGHLIGHTS IN VERSION 2027.5.10.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)"));
+        assert!(up_txt.contains("HIGHLIGHTS IN VERSION 2027.5.10.0 (FREE MICROSOFT STORE & OPEN-SOURCE RELEASE)"));
     }
 
     #[test]

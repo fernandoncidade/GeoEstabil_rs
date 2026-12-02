@@ -1,20 +1,46 @@
 ====================================================================================
 RELEASE NOTES — GEOESTABIL
-Version: 2026.11.22.0 (Cargo: 2026.11.22) | Date: November 22, 2026
-Channels: GitHub Source (GNU AGPLv3) & Microsoft Store MSIX (Commercial EULA / CLC)
+Version: 2026.12.1.0 (Cargo: 2026.12.1) | Date: December 1, 2026
+Channels: GitHub Source (GNU AGPLv3) & Free Microsoft Store MSIX (EULA / CLC)
 ====================================================================================
 
-HIGHLIGHTS IN VERSION 2026.11.22.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
+HIGHLIGHTS IN VERSION 2026.12.1.0 (FREE MICROSOFT STORE & OPEN-SOURCE RELEASE)
 ------------------------------------------------------------------------------------
 
-1. APPLICATION FOUNDATION UPGRADE AND MODERNIZATION
-• Complete upgrade of the internal foundation of GeoEstabil and its supporting tools to the latest generation of its underlying technology, increasing reliability, runtime safety, and compatibility with modern systems.
+1. INITIAL USAGE NOTICE AND REINFORCED SAFETY GUIDELINES
+• Addition of a mandatory welcome window on the first launch of the application clearly presenting the auxiliary and academic usage guidelines, requiring confirmation of reading before proceeding and saving that choice locally on the user's computer so the notice is not repeated in future sessions.
+• Addition of a permanent reminder on the bottom bar of the main screen and reinforcement of the guidelines displayed in exported calculation memorials and terminal queries, always making clear that the application does not replace a licensed engineer and requires independent manual verification, field testing, and validation with established tools.
 
-2. LIGHTER, CLEANER, AND BETTER-ORGANIZED DISTRIBUTION
-• Refinement of the distribution package to include exclusively the files, informational documents, and icons essential for the full operation of the program, eliminating unnecessary items and making installation leaner and better organized.
+2. FREE MICROSOFT STORE DISTRIBUTION, UPDATED TERMS, AND ENHANCED PRIVACY
+• Complete update of the About window and internal informational documents to reflect the fully free distribution on the Microsoft Store, presenting clearer and more objective terms of use with no fees and in harmony with the open access of the project.
+• Improvement of the local and offline Privacy Policy with more direct explanations of operation without data collection or internet transmission, the rights to access and delete messages sent to email support, and protection aimed at minors.
+• Organization and cleanup of copyright notices and the list of external component licenses displayed in the About window, keeping only the documents actually used by the application and making consultation easier for the user.
 
-3. ENHANCED AUTOMATED QUALITY VERIFICATION
-• Creation of a unified routine to verify all screens, calculations, reports, and translations of the application at once, ensuring greater agility when validating every improvement before delivery to the user.
+3. CLEANER LOADING OF ICONS, INFORMATIONAL TEXTS, AND DOCUMENTATION
+• Improvement in loading the icons, the logo displayed in the About window, and internal informational texts, ensuring the application properly displays the official documents available in the installation and shows standardized messages whenever an informational file is not present.
+• Update of the User Manual and application guides in Portuguese and English with detailed guidance covering the new initial notice, the permanent bottom-bar reminder, automated usage options, and the updated terms of the version.
+
+4. VERSION SYNCHRONIZATION, COMMUNITY GUIDELINES, AND QUALITY VERIFICATION
+• Enhancement of the internal version update tool and automated checking routines to ensure consistency across version numbers, dates, Portuguese and English translations, and all notices displayed across program screens and reports.
+• Organization of community collaboration guidelines and public support documents, making it clearer how to submit suggestions, report issues, and contribute improvements to the project.
+
+====================================================================================
+RELEASE NOTES — GEOESTABIL
+Version: 2026.11.22.0 (Cargo: 2026.11.22) | Date: November 22, 2026
+Channels: GitHub Source (GNU AGPLv3) & Free Microsoft Store MSIX (EULA / CLC)
+====================================================================================
+
+HIGHLIGHTS IN VERSION 2026.11.22.0 (FREE MICROSOFT STORE & OPEN-SOURCE RELEASE)
+------------------------------------------------------------------------------------
+
+1. LEGAL COMPLIANCE, FIRST-RUN ENGINEERING NOTICE & HYBRID ARCHITECTURE
+• Added mandatory first-run technical limitation modal in the desktop UI plus reinforced reminders across the status bar, CLI, and calculation memorials (no replacement of CREA/CAU engineers issuing ART/RRT; manual verification, borings, and established tools required).
+
+2. ASSET DECOUPLING & THIRD-PARTY LICENSE CLEANUP
+• Decoupled open-source builds from copyright-reserved institutional assets and icons under `src/assets/`, removed 4 unused third-party license files (retaining solely the 12 Rust, SQLite, and font licenses used), and standardized the PT copyright filename to `AVISO DE COPYRIGHT E MARCAS_pt_BR.txt`.
+
+3. FREE MICROSOFT STORE ALIGNMENT & LGPD/GDPR COVERAGE
+• Aligned the official EULA (< 10,000 characters, SALT precedence), CLC, 100% Local-First Privacy Policy (covering support email legal bases, under-13 clause, and data-subject rights), and introduced `docs/CLA.md` + DCO for Pull Requests.
 
 4. UPDATED IMAGES, DOCUMENTATION, AND VERSION MANAGEMENT
 • Reorganization of the application's illustrative interface screenshots, updates to the presentation guides in Portuguese and English, and enhancement of the version management tool to keep all documents, installers, and notices consistently synchronized.
@@ -22,10 +48,10 @@ HIGHLIGHTS IN VERSION 2026.11.22.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
 ====================================================================================
 RELEASE NOTES — GEOESTABIL
 Version: 2026.11.12.0 (Cargo: 2026.11.12) | Date: November 12, 2026
-Channels: GitHub Source (GNU AGPLv3) & Microsoft Store MSIX (Commercial EULA / CLC)
+Channels: GitHub Source (GNU AGPLv3) & Free Microsoft Store MSIX (EULA / CLC)
 ====================================================================================
 
-HIGHLIGHTS IN VERSION 2026.11.12.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
+HIGHLIGHTS IN VERSION 2026.11.12.0 (INITIAL FREE & OPEN-SOURCE RELEASE)
 ------------------------------------------------------------------------------------
 
 1. VISUAL STABILITY AND ELIMINATION OF INTERFACE JITTER
@@ -43,10 +69,10 @@ HIGHLIGHTS IN VERSION 2026.11.12.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
 ====================================================================================
 RELEASE NOTES — GEOESTABIL
 Version: 2026.11.11.0 (Cargo: 2026.11.11) | Date: November 11, 2026
-Channels: GitHub Source (GNU AGPLv3) & Microsoft Store MSIX (Commercial EULA / CLC)
+Channels: GitHub Source (GNU AGPLv3) & Free Microsoft Store MSIX (EULA / CLC)
 ====================================================================================
 
-HIGHLIGHTS IN VERSION 2026.11.11.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
+HIGHLIGHTS IN VERSION 2026.11.11.0 (INITIAL FREE & OPEN-SOURCE RELEASE)
 ------------------------------------------------------------------------------------
 
 1. RAYON MULTI-THREADED SLOPE STABILITY SOLVER (ABNT NBR 11682:2009)
@@ -66,9 +92,9 @@ HIGHLIGHTS IN VERSION 2026.11.11.0 (INITIAL COMMERCIAL & OPEN-SOURCE RELEASE)
 • Instant live runtime switching for language (Portuguese-BR / English-US) and high-contrast Light/Dark themes across every widget and dialog window.
 • Local `.geoestabil` persistence, `%APPDATA%\GeoEstabil\geoestabil.db` SQLite database, HTML5/PDF, Markdown (`.md`), and SVG (`.svg`) reports, plus command-line utility (CLI) `geoestabil-cli.exe`.
 
-4. DUAL LICENSING, LOCAL PRIVACY & EMAIL-ONLY SUPPORT
-• Public source code on GitHub under GNU AGPLv3 (`AGPL-3.0-only`, with Section 7(e) brand and trademark protection).
-• Commercial binaries distributed on the Microsoft Store (MSIX package) governed by our EULA (`src/assets/EULA/`) and CLC (`src/assets/CLC/`), preserving non-waivable statutory rights where applicable.
+4. HYBRID LICENSING ARCHITECTURE, LOCAL PRIVACY & EMAIL-ONLY SUPPORT
+• Public source code on GitHub under GNU AGPLv3 (`AGPL-3.0-only`, preserving authorship and Section 7(c)/(e) name protections), with original branding/docs reserved to the author.
+• Official free binaries on the Microsoft Store (MSIX package) governed by our EULA (`src/assets/EULA/`) and CLC (`src/assets/CLC/`), preserving non-waivable statutory rights and SALT precedence.
 • 100% local offline execution with zero telemetry; any user assistance is provided exclusively via email (`linceu_lighthouse@outlook.com`) according to the author's availability and with no obligation of urgency.
 
 5. NOTICE: ACADEMIC STUDY USE, EXTERNAL VERIFICATION & DISCLAIMER

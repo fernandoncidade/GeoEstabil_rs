@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use std::path::PathBuf;
 use chrono::{Datelike, Local, NaiveDate};
 use egui::{Color32, RichText, ScrollArea, Vec2};

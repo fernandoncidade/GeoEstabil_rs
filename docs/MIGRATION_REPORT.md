@@ -1,4 +1,4 @@
-# Relatório de Migração Arquitetural / Architecture Migration Report — Ecossistema Rust (`v2026.11.22.0`)
+# Relatório de Migração Arquitetural / Architecture Migration Report — Ecossistema Rust (`v2026.12.1.0`)
 
 <p align="center">
   <b>Selecione o idioma / Select language:</b><br>
@@ -14,13 +14,13 @@ O **GeoEstabil** consolida os aprendizados estruturais de suítes de engenharia 
 
 ## 2. Ganhos Mensuráveis da Arquitetura Nativa Rust + Rayon
 
-| Aspecto | Planilhas / Scripts Avulsos | GeoEstabil (`v2026.11.22.0`) |
+| Aspecto | Planilhas / Scripts Avulsos | GeoEstabil (`v2026.12.1.0`) |
 | :--- | :--- | :--- |
 | **Motor de Fatias** | Loops interpretados lentos e grades rígidas | **Rayon work-stealing** em paralelo na CPU avaliando varreduras multiponto em milissegundos |
 | **Interface 2D** | Sem visualização dinâmica integrada ou licenças de alto custo | **Canvas 2D `egui`/`wgpu`** com Zoom/Pan, Heatmap térmico do FS e diagramas de empuxo em tempo real |
 | **Rastreabilidade Normativa** | Referências dispersas sem vínculo direto | **Referências Bibliográficas Formais (ABNT NBR 6023)** embarcadas em *Sobre → Terceiros (Notices)* (`Ctrl+I`), respeitando integralmente o copyright da ABNT |
-| **Licenciamento e Termos** | Código ou scripts sem modelo claro de distribuição | **Duplo Licenciamento simples** (GNU AGPLv3 no GitHub + EULA/CLC Microsoft Store), suporte apenas via e-mail por disponibilidade e aviso AS-IS |
-| **Portabilidade de Assets** | Caminhos absolutos quebram em pacotes MSIX | Resolvedor portátil `resolver_caminho_asset` com fallback embutido via `include_str!` |
+| **Licenciamento e Termos** | Código ou scripts sem modelo claro de distribuição | **Arquitetura Híbrida** (GNU AGPLv3 no GitHub + direitos reservados em ativos/marcas + EULA/CLC gratuito Microsoft Store + CLA/DCO), suporte por e-mail e aviso AS-IS |
+| **Portabilidade de Assets** | Caminhos absolutos quebram em pacotes MSIX | Resolvedor portátil `resolver_caminho_asset` com fallbacks neutros AGPLv3 e recurso opcional `official-branding` |
 
 ## 3. Evolução para Empacotamento Windows 11 / MSIX
 
@@ -38,13 +38,13 @@ O **GeoEstabil** consolida os aprendizados estruturais de suítes de engenharia 
 
 ## 2. Measurable Gains from the Native Rust + Rayon Architecture
 
-| Aspect | Spreadsheets / Legacy Scripts | GeoEstabil (`v2026.11.22.0`) |
+| Aspect | Spreadsheets / Legacy Scripts | GeoEstabil (`v2026.12.1.0`) |
 | :--- | :--- | :--- |
 | **Slice Solver Engine** | Slow interpreted loops and rigid search meshes | **Rayon work-stealing** parallel CPU sweeps evaluating multi-point grids in milliseconds |
 | **2D Graphical UI** | No integrated live canvas or high recurring license fees | **`egui`/`wgpu` 2D Canvas** featuring Zoom/Pan, thermal FS Heatmap, and live earth-pressure diagrams |
 | **Standards Traceability** | Scattered references lacking direct traceability | Embedded **Formal Bibliographic Citations (ABNT NBR 6023)** under *About → Third-Party Notices* (`Ctrl+I`), strictly respecting ABNT copyright |
-| **Licensing & Terms** | Ad-hoc scripts lacking a clear distribution license | **Simple Dual Licensing** (GNU AGPLv3 on GitHub + Commercial Microsoft Store EULA/CLC), email-only support by availability, and AS-IS disclaimer |
-| **Asset Portability** | Absolute filesystem paths break inside MSIX packages | Portable `resolver_caminho_asset` resolver backed by compile-time `include_str!` embedded fallbacks |
+| **Licensing & Terms** | Ad-hoc scripts lacking a clear distribution license | **Hybrid Architecture** (GNU AGPLv3 on GitHub + reserved docs/branding + free Microsoft Store EULA/CLC + CLA/DCO), email support, and AS-IS disclaimer |
+| **Asset Portability** | Absolute filesystem paths break inside MSIX packages | Portable `resolver_caminho_asset` resolver with neutral AGPLv3 fallbacks and optional `official-branding` feature |
 
 ## 3. Readiness for Windows 11 / MSIX Packaging
 

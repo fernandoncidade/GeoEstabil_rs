@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::core::project::{ActiveProjectMode, GeoProject};
 use crate::core::types::{EarthPressureTheory, RetainingWallType};
 use crate::engine::wall::earth_pressure::calculate_earth_pressures;

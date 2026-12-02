@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use geoestabil_rs::core::presets::get_preset_cases;
 use geoestabil_rs::core::project::GeoProject;
 use geoestabil_rs::engine::slope::grid_search::run_slope_stability_analysis;
@@ -87,9 +90,17 @@ fn main() {
             println!(
                 "{}",
                 if pt {
-                    "Referências: ABNT NBR 11682:2009, NBR 6122:2022 e NBR 6118:2023 (Uso acadêmico — AS IS)"
+                    "Referências: ABNT NBR 11682:2009, NBR 6122:2022 e NBR 6118:2023 (Uso auxiliar/acadêmico — AS IS)"
                 } else {
-                    "References: ABNT NBR 11682:2009, NBR 6122:2022 & NBR 6118:2023 (Academic study — AS IS)"
+                    "References: ABNT NBR 11682:2009, NBR 6122:2022 & NBR 6118:2023 (Auxiliary/academic study — AS IS)"
+                }
+            );
+            println!(
+                "{}",
+                if pt {
+                    "AVISO: Não substitui engenheiro habilitado (ART/RRT), pode conter erros matemáticos/de modelagem e NÃO deve ser usado como ferramenta única em obras reais; confira manualmente e valide com sondagens (NBR 6484) e ferramentas consolidadas."
+                } else {
+                    "NOTICE: Does not replace licensed engineers (ART/RRT), may contain math/modeling defects, and MUST NOT be used as sole production tool; verify manually with field borings (NBR 6484) and established tools."
                 }
             );
             println!("Suporte / Support (e-mail apenas / email only, sem urgência / no urgency): Fernando Nillsson Cidade <linceu_lighthouse@outlook.com>");

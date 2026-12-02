@@ -1,17 +1,20 @@
-COPYRIGHT AND BRAND PROTECTION NOTICE — GEOESTABIL
-==================================================
+COPYRIGHT AND TRADEMARK NOTICE — GEOESTABIL
+============================================
 
-Version 2026.11.22.0 (Cargo: 2026.11.22) | Date: November 22, 2026
+Version 2026.12.1.0 (Cargo: 2026.12.1) | Date: December 1, 2026
 Copyright (C) 2025-2026 Fernando Nillsson Cidade. All rights reserved.
 
-The GeoEstabil software (geoestabil.exe and geoestabil-cli.exe) and its associated original documentation are the intellectual property of Fernando Nillsson Cidade. Copyright protection covers the original Rust source code, architecture, 2D graphical interface, vector diagrams, texts, manuals, and project description.
+1. SOURCE CODE INTELLECTUAL PROPERTY (GNU AGPLv3)
+The GeoEstabil™ software (geoestabil.exe and geoestabil-cli.exe) publishes its source code on GitHub (https://github.com/fernandoncidade/GeoEstabil_rs) under the GNU Affero General Public License v3.0 (AGPL-3.0-only). Third parties are free to study, modify, compile, redistribute, and commercially offer modified source builds strictly subject to GNU AGPLv3 copyleft reciprocity and attribution duties.
 
-The public source code is licensed under the GNU Affero General Public License v3 (GNU AGPLv3), granting freedom to use, study, copy, modify, compile, and distribute provided original authorship credits are preserved and derivative source code is made available under the same GNU AGPLv3 license. Official commercial binaries on the Microsoft Store are governed by the EULA and CLC.
+2. RESERVED RIGHTS IN DOCUMENTATION, BRANDING & INSTITUTIONAL TEXTS
+While source code is licensed under GNU AGPLv3, all copyright in the original manuals (MANUAL.md, README.md, docs/), icons/logos (src/assets/icons/), screenshots (images/), and institutional/legal texts (ABOUT, CLC, COPYRIGHT, EULA, NOTICES, PRIVACY_POLICY, RELEASE) remains exclusively reserved to Fernando Nillsson Cidade (Brazilian Law No. 9,610/1998 and Berne Convention). Third-party forks must create their own independent documentation, branding, EULA, and Privacy Policy.
 
-All third-party libraries, Rust crates, and dependencies (including egui, eframe, wgpu, rayon, rusqlite, SQLite, serde, chrono, rfd, image, windows-sys, etc.) belong to their respective authors and copyright holders under their respective permissive licenses or Public Domain, as detailed in NOTICES and src/assets/LICENSES/.
+3. UNREGISTERED MARK & ATTRIBUTION BOUNDARY (AGPLv3 SECTIONS 7c AND 7e)
+The "GeoEstabil™" name and author attribution are distinctive identifiers belonging exclusively to Fernando Nillsson Cidade (unregistered common-law marks in use — no registered trademark claim is asserted). Derivative builds may not reuse the project's marks, official logo, or institutional texts to falsely imply official endorsement or confuse end users.
 
-The name "GeoEstabil" is a mark belonging to Fernando Nillsson Cidade. Unauthorized use of the name, logo, or distinctive branding of the project to identify or imply official endorsement of derivative works or forks without prior written permission is prohibited pursuant to Section 7(e) of the GNU AGPLv3 license.
+4. THIRD-PARTY CRATES AND ABNT TECHNICAL STANDARDS
+Upstream Rust crates and components belong to their respective owners under permissive licenses or Public Domain (see NOTICES and src/assets/LICENSES/). ABNT NBR 11682, NBR 6122, NBR 6118, NBR 6484, and related standards belong solely to ABNT (https://www.abnt.org.br); the software has no ABNT affiliation or certification and distributes no protected standard texts.
 
-ABNT technical standards (NBR 11682, NBR 6122, NBR 6118, NBR 6484, and related publications) belong exclusively to ABNT (https://www.abnt.org.br); GeoEstabil has no affiliation with or endorsement from ABNT and does not distribute official standard texts.
-
-Usage & Liability Disclaimer: GeoEstabil is an auxiliary tool for academic study and preliminary simulation, provided "as is" and subject to potential bugs. It does not replace manual checking, more established market tools, or licensed engineers (ART/RRT), and the author is wholly exempt from liability for any misuse or production use without external verification. Support is exclusively via email linceu_lighthouse@outlook.com, according to author availability, without obligation of urgency.
+5. ACADEMIC STUDY SCOPE, SUPPORT & DISCLAIMER (AS IS)
+Free auxiliary tool for academic study and experimentation; may contain errors and does NOT replace full manual verification, established market software tools, field testing (NBR 6484), or a licensed engineer (ART/RRT) — any production use occurs solely at user risk. Email-only support (linceu_lighthouse@outlook.com), according to author availability and without obligation of urgency.

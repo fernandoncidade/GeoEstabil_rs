@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::ui::theme::GeoEstabilTheme;
 use crate::utils::icons::carregar_icone_janela;
 use eframe::egui;

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use crate::core::project::GeoProject;
 use crate::engine::wall::bearing_capacity::calculate_bearing_capacity;
 use crate::engine::wall::concrete_design::design_concrete_reinforcement;

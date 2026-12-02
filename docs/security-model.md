@@ -14,7 +14,7 @@
 
 # GeoEstabil — Modelo de Segurança, Privacidade Soberana e Análise STRIDE
 
-**Versão:** `2026.11.22.0` (Cargo: `2026.11.22`) | **Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0` (Cargo: `2026.12.1`) | **Data:** `1 de dezembro de 2026`  
 **Nível de Segurança:** 100% Local-First | Zero Telemetria | Cálculo Determinístico (Sem IA Externa)  
 **Ambiente Operacional:** Windows 11 / Windows 10 (x64) | **AppUserModelID:** `fernandoncidade.GeoEstabil`  
 **Controlador Local da Aplicação:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
@@ -36,7 +36,7 @@ Em projetos de contenções, fundações e estabilidade de encostas, perfis estr
 
 * **Banco de Dados Local SQLite (`%APPDATA%\GeoEstabil\geoestabil.db`):** Gerenciado por `rusqlite` com **consultas parametrizadas (*prepared statements*, `params![...]`)**, armazenando localmente apenas o catálogo editável de solos (`soils_catalog`) e o histórico local de projetos (`project_history`).
 * **Exportações Explícitas do Usuário:** Gravação em disco ocorre exclusivamente quando acionada pelo usuário via diálogos nativos do Windows (`rfd`) ou via CLI (`geoestabil-cli --output`), produzindo arquivos `.geoestabil` (JSON tipado via `serde_json` com validação contra `NaN`, infinitos e parâmetros físicos inválidos), memoriais `.html` (HTML5/PDF), `.md` (Markdown) e perfis vetoriais `.svg`.
-* **Resolução Segura de Ativos (`resolver_caminho_asset`):** Restringe a leitura de documentação jurídica e ícones às pastas relativas autorizadas junto ao executável (`distribuicao\src\assets`, pacote MSIX ou manifesto Cargo), com fallback determinístico compilado em `include_str!`.
+* **Resolução Segura de Ativos (`resolver_caminho_asset`):** Restringe a leitura de documentação jurídica e ícones às pastas relativas autorizadas junto ao executável (`distribuicao\src\assets`, pacote MSIX ou manifesto Cargo), com fallbacks neutros AGPLv3 em tempo de execução.
 
 ---
 
@@ -47,7 +47,7 @@ Em projetos de contenções, fundações e estabilidade de encostas, perfis estr
 | **Execução Desktop (`geoestabil.exe` / `cli`)** | **Fernando Nillsson Cidade** | **Coleta zero de dados pela rede.** Geometrias, solos, anotações e arquivos `.geoestabil`, `.html`, `.md` e `.svg` permanecem 100% na estação local do usuário. |
 | **Permissões de Sistema & Isolamento** | **Windows** | Não solicita permissão de **Diagnóstico de Aplicativos (*App Diagnostics*)** sobre outros processos, nem localização, câmera, microfone, contatos ou rede. Executa apenas para renderização local, SQLite em `%APPDATA%` e seletores de arquivo do usuário. |
 | **Suporte Voluntário por E-mail** | **Fernando Nillsson Cidade** | Apenas mensagens enviadas ativamente pelo usuário para `linceu_lighthouse@outlook.com`, atendidas conforme a disponibilidade do autor e sem obrigação de urgência, jamais usadas para marketing ou treinamento de IA. |
-| **Compra na Loja, Conta & Diagnóstico Windows** | **Microsoft Corporation** (Controladora Independente) | Faturamento, impostos, reembolsos, Autenticação Microsoft, licença da loja e **Dados de Diagnóstico do Windows** seguem exclusivamente a [Declaração de Privacidade da Microsoft](https://www.microsoft.com/pt-br/privacy/privacystatement). O desenvolvedor vê apenas agregados anonimizados da loja. |
+| **Distribuição Gratuita Microsoft Store & Windows** | **Microsoft Corporation** (Controladora Independente) | Autenticação Microsoft opcional da loja e **Dados de Diagnóstico do Windows** seguem exclusivamente a [Declaração de Privacidade da Microsoft](https://www.microsoft.com/pt-br/privacy/privacystatement). O app é 100% gratuito, sem faturamento nem telemetria própria. |
 
 * **Política de Privacidade Local:** Disponível em `docs/security-model.md`, `src/assets/PRIVACY_POLICY/` e na janela **Sobre → Privacidade** dentro do aplicativo.
 * **Uso Acadêmico:** Ferramenta computacional auxiliar offline sem comunicação entre usuários, publicidade ou rastreamento.
@@ -72,11 +72,11 @@ Em projetos de contenções, fundações e estabilidade de encostas, perfis estr
 
 # GeoEstabil — Security Model, Sovereign Privacy & STRIDE Threat Analysis
 
-**Version:** `2026.11.22.0` (Cargo: `2026.11.22`) | **Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0` (Cargo: `2026.12.1`) | **Date:** `December 1, 2026`  
 **Security Posture:** 100% Local-First | Zero Telemetry | Deterministic Calculation (No External Cloud AI)  
 **Operating Environment:** Windows 11 / Windows 10 (x64) | **AppUserModelID:** `fernandoncidade.GeoEstabil`  
 **Local Application Controller:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
-**Store & Windows Platform Controller:** Microsoft Corporation (<https://www.microsoft.com/pt-br/privacy/privacystatement>)
+**Store & Windows Platform Controller:** Microsoft Corporation (<https://www.microsoft.com/en-us/privacy/privacystatement>)
 
 ---
 
@@ -94,7 +94,7 @@ In earth-retaining structures, foundations, and slope stability engineering, str
 
 * **Local SQLite Database (`%APPDATA%\GeoEstabil\geoestabil.db`):** Managed through `rusqlite` using **parameterized queries (*prepared statements*, `params![...]`)**, storing locally only the editable soils catalog (`soils_catalog`) and local project history (`project_history`).
 * **Explicit User-Initiated Exports:** Disk writes occur exclusively when triggered explicitly by the user via native Windows File Explorer pickers (`rfd`) or via CLI (`geoestabil-cli --output`), creating `.geoestabil` project files (typed JSON via `serde_json` validated against `NaN`, infinities, and invalid physical inputs), `.html` memorials (HTML5/PDF), `.md` (Markdown), and `.svg` vector profiles.
-* **Bounded Asset Resolution (`resolver_caminho_asset`):** Confines legal document and icon lookups to authorized relative directories adjacent to the binary (`distribuicao\src\assets`, MSIX package root, or Cargo manifest), backed by compile-time embedded fallbacks via `include_str!`.
+* **Bounded Asset Resolution (`resolver_caminho_asset`):** Confines legal document and icon lookups to authorized relative directories adjacent to the binary (`distribuicao\src\assets`, MSIX package root, or Cargo manifest), backed by neutral AGPLv3 runtime fallbacks.
 
 ---
 
@@ -105,7 +105,7 @@ In earth-retaining structures, foundations, and slope stability engineering, str
 | **Desktop Execution (`geoestabil.exe` / `cli`)** | **Fernando Nillsson Cidade** | **Zero network data collection.** Geometries, soil parameters, study notes, and `.geoestabil`, `.html`, `.md`, and `.svg` exports stay 100% on the user's local computer. |
 | **System Permissions & Isolation** | **Windows** | Requests zero **App Diagnostics** permissions across other processes, and zero location, camera, microphone, contacts, or network access. Runs solely for local rendering, `%APPDATA%` SQLite storage, and user-triggered file pickers. |
 | **Voluntary E-Mail Support** | **Fernando Nillsson Cidade** | Solely e-mail messages actively sent by the user to `linceu_lighthouse@outlook.com`, handled according to maintainer availability with no obligation of urgency, and never used for marketing or AI training. |
-| **Store Checkout, Account & Windows Diagnostics** | **Microsoft Corporation** (Independent Controller) | Billing, taxes, refunds, Microsoft Account sign-in, store entitlement, and **Windows Diagnostic Data** fall solely under the [Microsoft Privacy Statement](https://www.microsoft.com/pt-br/privacy/privacystatement). The developer sees only anonymized Store aggregates. |
+| **Free Microsoft Store Distribution & Windows** | **Microsoft Corporation** (Independent Controller) | Optional Microsoft Store account operations and **Windows Diagnostic Data** fall solely under the [Microsoft Privacy Statement](https://www.microsoft.com/en-us/privacy/privacystatement). The app is 100% free with zero author telemetry or billing. |
 
 * **Local Privacy Policy:** Maintained in `docs/security-model.md`, `src/assets/PRIVACY_POLICY/`, and in-app under **About → Privacy**.
 * **Academic Use:** Auxiliary offline computational tool with no user chat, advertising, or tracking.

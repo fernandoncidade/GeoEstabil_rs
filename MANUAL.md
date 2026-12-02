@@ -14,8 +14,8 @@
 
 # GeoEstabil — Manual Técnico de Formulações e Engenharia
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Normas Referenciadas:** ABNT NBR 11682:2009 (*Estabilidade de encostas*), ABNT NBR 6122:2022 (*Projeto e execução de fundações*) e ABNT NBR 6118:2023 (*Projeto de estruturas de concreto*)  
 **Normas Correlatas:** ABNT NBR 6484:2020 (*Sondagem SPT*), NBR 6502:2022 (*Rochas e solos*), NBR 6120:2019 (*Ações*), NBR 7480:2022 (*Aço CA-50*) e NBR 13133:2021 (*Levantamento topográfico*)  
 **Autor e Canal de Suporte (somente e-mail, sem urgência):** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
@@ -77,6 +77,11 @@ O **GeoEstabil** é uma ferramenta desktop auxiliar voltada a **estudo acadêmic
 4. **Aba 4 — Fundações & Estrutural (NBR 6118):** Cards de segurança externa ($FS_{\text{tomb}}, FS_{\text{desl}}, e, \sigma_{\text{toe}}, q_{\text{ult}}$ Hansen), materiais ($f_{ck}, f_{yk}, c_{\text{nom}}, \gamma_f$) e detalhamento completo de armaduras do fuste, ponta e calcanhar;
 5. **Aba 5 — Memorial de Cálculo:** Dados de identificação do estudo, pré-visualização em tela e exportação para **HTML5/PDF (A4)**, **Markdown (`.md`)** e **SVG vetorial (`.svg`)**.
 
+#### 3.1. Primeiro Acesso, Aviso Técnico Obrigatório e Barra Inferior
+- **Diálogo de Aviso Obrigatório na Inicialização:** Ao abrir o GeoEstabil pela primeira vez, é exibida a janela *Aviso Obrigatório de Engenharia Civil e Geotecnia — Uso Auxiliar* com 6 diretrizes técnicas e operacionais. Para continuar, leia todos os itens, marque a caixa de confirmação de ciência e clique em **✔ Concordo e Prosseguir** (ou clique em **✖ Sair do Aplicativo** para encerrar).
+- **Registro Local da Confirmação:** O aceite é gravado apenas localmente em `%APPDATA%\GeoEstabil\disclaimer_ack.json`, evitando a reexibição em aberturas futuras; caso deseje revisar a janela novamente na próxima inicialização, basta remover esse arquivo.
+- **Indicador Permanente na Barra de Status e Janela Sobre:** Durante toda a sessão, a barra inferior exibe o alerta **⚠ Estudo auxiliar — Conferir resultados**, e a janela **Sobre** (`Ctrl+I`) disponibiliza as abas atualizadas de **EULA (Microsoft Store)** gratuito, **CLC**, **Privacidade (LGPD)**, **Terceiros (Notices)** e **Notas de Lançamento**.
+
 ---
 
 ### 4. Automação por Linha de Comando (`geoestabil-cli.exe`)
@@ -87,17 +92,17 @@ O GeoEstabil disponibiliza o executável independente **`geoestabil-cli.exe`** p
 - **`slope --input | -i <proj.geoestabil> [--output | -o <relatorio>] [--lang | -l <pt|en>]`**: Executa varredura multithreaded Rayon em arquivo de talude e grava relatório;
 - **`wall --input | -i <proj.geoestabil> [--output | -o <relatorio>] [--lang | -l <pt|en>]`**: Executa estabilidade externa (tombamento/deslizamento) e armadura do fuste de muro;
 - **`soils [--lang | -l <pt|en>]`**: Imprime tabela dos solos típicos da ABNT NBR 6122 correlacionados ao índice de penetração $N_{\text{SPT}}$ (NBR 6484);
-- **`version`** (`--version` / `-v`): Exibe versão semântica (`v2026.11.22`), normas centrais e dados de autoria;
+- **`version`** (`--version` / `-v`): Exibe versão semântica (`v2026.12.1`), normas centrais, aviso reforçado de uso auxiliar/conferência obrigatória e dados de autoria;
 - **`help`** (`--help` / `-h`): Exibe o guia completo de sintaxe e opções no terminal;
-- **Variáveis de Ambiente**: `GEOESTABIL_RENDERER=glow` (OpenGL de baixo consumo de VRAM) ou `wgpu`, e `WGPU_POWER_PREF=low` ou `high`.
+- **Variáveis de Ambiente**: `GEOESTABIL_RENDERER=glow` (OpenGL de baixo consumo de VRAM) ou `wgpu`, `WGPU_POWER_PREF=low` ou `high`, e `GEOESTABIL_SKIP_DISCLAIMER=1` (ou `true`, para suprimir o diálogo técnico inicial em scripts ou testes automatizados).
 
 ---
 
 ### 5. Aviso de Uso Acadêmico, Suporte por E-mail e Isenção
 
-O **GeoEstabil** destina-se exclusivamente a estudo acadêmico, ensino e experimentação computacional, podendo conter falhas ou aproximações numéricas. **NÃO deve ser utilizado como software definitivo em produção, obras ou projetos reais** sem conferência manual completa, validação cruzada em outras ferramentas consolidadas, ensaios de campo e supervisão de profissional habilitado (incluindo eventual ART/RRT junto ao CREA/CAU). Fornecido **"no estado em que se encontra" ("AS IS")**, com suporte exclusivo via e-mail (**`linceu_lighthouse@outlook.com`**) conforme a disponibilidade do autor e sem obrigação de urgência, e com isenção integral por uso indevido ou aplicação produtiva por conta e risco do usuário.
+O **GeoEstabil** destina-se prioritariamente a estudo acadêmico, ensino, experimentação computacional e verificações preliminares, podendo conter falhas de codificação, inconsistências matemáticas ou limitações de modelagem. **NÃO substitui profissional legalmente habilitado (CREA/CAU com ART/RRT) e NÃO deve ser utilizado como ferramenta única ou software definitivo em produção, obras ou projetos reais** sem conferência manual completa, sondagens de campo (ABNT NBR 6484), validação cruzada em outras ferramentas consolidadas de mercado e supervisão profissional. Fornecido **"no estado em que se encontra" ("AS IS")**, com suporte exclusivo via e-mail (**`linceu_lighthouse@outlook.com`**) conforme a disponibilidade do autor e sem obrigação de urgência, e com isenção integral por uso indevido ou aplicação produtiva por conta e risco do usuário.
 
-Versão documentada: `2026.11.22.0`
+Versão documentada: `2026.12.1.0`
 
 </details>
 
@@ -110,8 +115,8 @@ Versão documentada: `2026.11.22.0`
 
 # GeoEstabil — Technical Formulations & Engineering Manual
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Referenced Standards:** ABNT NBR 11682:2009 (*Slope stability*), ABNT NBR 6122:2022 (*Design and execution of foundations*), and ABNT NBR 6118:2023 (*Design of concrete structures*)  
 **Correlated Standards:** ABNT NBR 6484:2020 (*SPT sounding*), NBR 6502:2022 (*Rocks and soils*), NBR 6120:2019 (*Actions*), NBR 7480:2022 (*CA-50 steel*), and NBR 13133:2021 (*Topographic surveying*)  
 **Author & Support Email (availability only, no urgency):** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
@@ -145,7 +150,7 @@ Versão documentada: `2026.11.22.0`
 - **Rankine Theory ($\delta = 0$):**
   $$K_a = \tan^2\left(45^\circ - \frac{\phi'}{2}\right), \quad K_p = \tan^2\left(45^\circ + \frac{\phi'}{2}\right)$$
 - **Coulomb Theory (wall-soil friction $\delta$, backface angle $\theta$, and backfill slope $\beta$):**
-  $$K_a = \frac{\cos^2(\phi' - \theta)}{\cos^2\theta \cdot \cos(\theta + \ delta) \left[1 + \sqrt{\frac{\sin(\phi' + \delta)\sin(\phi' - \beta)}{\cos(\theta + \delta)\cos(\theta - \beta)}}\right]^2}$$
+  $$K_a = \frac{\cos^2(\phi' - \theta)}{\cos^2\theta \cdot \cos(\theta + \delta) \left[1 + \sqrt{\frac{\sin(\phi' + \delta)\sin(\phi' - \beta)}{\cos(\theta + \delta)\cos(\theta - \beta)}}\right]^2}$$
 - **Total Active Force Components:**
   - Soil earth thrust (dry/submerged), uniform surcharge thrust $E_{a,q} = q \cdot K_a \cdot H$, and hydrostatic water wedge $E_w = \frac{1}{2}\gamma_w h_w^2$;
   - Tension crack depth in cohesive soils: $z_0 = \frac{2c'}{\gamma\sqrt{K_a}}$.
@@ -173,6 +178,11 @@ Versão documentada: `2026.11.22.0`
 4. **Tab 4 — Foundations & Structural (NBR 6118):** External stability cards ($FS_{\text{overturning}}, FS_{\text{sliding}}, e, \sigma_{\text{toe}}, q_{\text{ult}}$ Hansen), materials ($f_{ck}, f_{yk}, c_{\text{nom}}, \gamma_f$), and complete rebar detailing for stem, toe, and heel;
 5. **Tab 5 — Calculation Memorial:** Study identification fields, on-screen preview, and export to **HTML5/PDF (A4)**, **Markdown (`.md`)**, and **vector SVG (`.svg`)**.
 
+#### 3.1. First Launch, Mandatory Engineering Notice & Status Bar
+- **Mandatory Startup Notice Dialog:** When launching GeoEstabil for the first time, the *Mandatory Civil & Geotechnical Engineering Notice — Auxiliary Use* window opens automatically with 6 technical and operational guidelines. To proceed, review all items, check the acknowledgment box, and click **✔ Agree and Continue** (or click **✖ Exit Application** to close).
+- **Local Confirmation Record:** Acceptance is saved strictly locally at `%APPDATA%\GeoEstabil\disclaimer_ack.json` so the prompt does not reappear on subsequent runs; delete this file at any time if you wish to display the notice again at next startup.
+- **Permanent Status-Bar Reminder & About Window:** Throughout every session, the bottom status bar permanently displays **⚠ Auxiliary study — Verify outputs**, while the **About** window (`Ctrl+I`) provides the updated free **EULA (Microsoft Store)**, **CLC**, **Privacy (LGPD)**, **Third-Party Notices**, and **Release Notes** tabs.
+
 ---
 
 ### 4. Command-Line Interface Automation (`geoestabil-cli.exe`)
@@ -183,16 +193,16 @@ GeoEstabil provides the standalone **`geoestabil-cli.exe`** binary for headless 
 - **`slope --input | -i <proj.geoestabil> [--output | -o <report>] [--lang | -l <pt|en>]`**: Executes multi-threaded Rayon slope sweeps from a project file and writes reports;
 - **`wall --input | -i <proj.geoestabil> [--output | -o <report>] [--lang | -l <pt|en>]`**: Runs external stability checks (overturning/sliding) and stem rebar sizing for walls;
 - **`soils [--lang | -l <pt|en>]`**: Prints a formatted table of standard ABNT NBR 6122 soils correlated to the $N_{\text{SPT}}$ penetration index (NBR 6484);
-- **`version`** (`--version` / `-v`): Displays the semantic package version (`v2026.11.22`), core standards, and author credits;
+- **`version`** (`--version` / `-v`): Displays the semantic package version (`v2026.12.1`), core standards, reinforced auxiliary-use/verification notice, and author credits;
 - **`help`** (`--help` / `-h`): Displays the complete syntax guide and command options in the terminal;
-- **Environment Variables**: `GEOESTABIL_RENDERER=glow` (low-VRAM OpenGL renderer) or `wgpu`, and `WGPU_POWER_PREF=low` or `high`.
+- **Environment Variables**: `GEOESTABIL_RENDERER=glow` (low-VRAM OpenGL renderer) or `wgpu`, `WGPU_POWER_PREF=low` or `high`, and `GEOESTABIL_SKIP_DISCLAIMER=1` (or `true`, to suppress the initial technical notice dialog in automated scripts or tests).
 
 ---
 
 ### 5. Academic Scope, Email-Only Support & Liability Exemption
 
-**GeoEstabil** is intended exclusively for academic study, teaching, and computational experimentation, and may contain defects or numerical approximations. **It MUST NOT be used as definitive software in production, civil works, or professional projects** without complete manual verification, cross-checking in established market tools, field testing, and oversight by a licensed professional (including any required ART/RRT filing before CREA/CAU). Provided **"AS IS"** with support solely via email (**`linceu_lighthouse@outlook.com`**) by maintainer availability without urgency, and complete author exemption from improper or production misuse.
+**GeoEstabil** is intended primarily for academic study, teaching, computational experimentation, and preliminary checks, and may contain coding defects, mathematical inconsistencies, or modeling limitations. **It does NOT replace a legally licensed professional (CREA/CAU with ART/RRT) and MUST NOT be used as the sole tool or definitive software in production, civil works, or real projects** without complete manual verification, field borings (ABNT NBR 6484), cross-checking against established market tools, and licensed professional oversight. Provided **"AS IS"** with support solely via email (**`linceu_lighthouse@outlook.com`**) by maintainer availability without urgency, and complete author exemption from improper or production misuse.
 
-Documented version: `2026.11.22.0`
+Documented version: `2026.12.1.0`
 
 </details>

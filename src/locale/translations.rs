@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -162,7 +165,7 @@ impl Localizer {
             ("about.tab.overview", "Visão Geral", "Overview"),
             ("about.tab.author", "Autor & Suporte", "Author & Support"),
             ("about.tab.history", "Histórico", "History"),
-            ("about.tab.eula", "EULA (Comercial)", "EULA (Commercial)"),
+            ("about.tab.eula", "EULA (Microsoft Store)", "EULA (Microsoft Store)"),
             ("about.tab.clc", "CLC", "CLC"),
             ("about.tab.copyright", "Copyright & Marcas", "Copyright & Marks"),
             ("about.tab.privacy", "Privacidade (LGPD)", "Privacy (LGPD)"),
